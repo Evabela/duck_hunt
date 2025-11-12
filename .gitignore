@@ -2,3 +2,5 @@
 a.out
 *.sh
 unit_tests
+my_hunter
+libmy.a
