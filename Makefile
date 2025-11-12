@@ -6,7 +6,8 @@
 ##
 
 SRC =	main.c \
-	events.c
+	events.c \
+	sprite.c
 
 OBJ = 	$(SRC:.c=.o)
 

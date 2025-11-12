@@ -17,5 +17,6 @@ void my_putstr(char *str);
 void my_putchar(char c);
 
 void analyse_events(sfRenderWindow *window, sfEvent event);
+void print_sprite(sfRenderWindow *window);
 
 #endif /* MY_ */

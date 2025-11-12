@@ -25,6 +25,8 @@ int open_window(int width, int height)
         if (sfRenderWindow_waitEvent(window, &event)){
             analyse_events(window, event);
         }
+        print_sprite(window);
+        sfRenderWindow_display(window);
     }
     sfRenderWindow_destroy(window);
     return 0;
