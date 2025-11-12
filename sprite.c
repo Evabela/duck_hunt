@@ -7,11 +7,18 @@
 
 #include "include/my.h"
 
-void print_sprite(sfRenderWindow *window)
+void move_rect(sfIntRect *rect, int offset, int max_value)
+{
+
+}
+
+void print_sprite(sfRenderWindow *window, sfClock *clock)
 {
     sfIntRect rect;
     sfTexture *texture;
     sfSprite *sprite;
+    sfTime time;
+    float seconds;
 
     rect.top = 0;
     rect.left = 0;
@@ -20,7 +27,6 @@ void print_sprite(sfRenderWindow *window)
     texture = sfTexture_createFromFile("Assets/spritesheet.png", &rect);
     sprite = sfSprite_create();
     sfSprite_setTexture(sprite, texture, sfTrue);
-    sfSprite_setTextureRect(sprite, rect);
     sfRenderWindow_drawSprite(window, sprite, NULL);
     sfSprite_destroy(sprite);
     sfTexture_destroy(texture);

@@ -5,7 +5,8 @@
 ## Makefile
 ##
 
-SRC =	my_putchar.c
+SRC =	my_putchar.c \
+	my_strlen.c
 
 OBJ =	$(SRC:.c=.o)
 
