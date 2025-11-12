@@ -1,0 +1,32 @@
+##
+## EPITECH PROJECT, 2025
+## Makefile
+## File description:
+## Makefile
+##
+
+SRC =	main.c \
+	events.c
+
+OBJ = 	$(SRC:.c=.o)
+
+NAME = 	my_hunter
+
+all:	$(NAME)
+
+$(NAME):	$(OBJ)
+	cd lib/ && $(MAKE)
+	epiclang -o $(NAME) $(OBJ) -Llib -lmy -l csfml-graphics
+
+clean:
+	rm -f $(OBJ)
+	cd lib/ && $(MAKE) clean
+
+
+fclean:	clean
+	rm -f $(NAME)
+	cd lib/ && $(MAKE) fclean
+
+re:	fclean all
+
+.PHONY:	fclean clean all
