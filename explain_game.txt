@@ -1,5 +1,6 @@
 The Celestial hunter is a game inspired by the video game Duck-Hunt created by Nintendo and published in 1984.
 
-In this version of the game, you are an archangel hunting the demons to purify the world.
-You must kill them all, or if you're not enough fast, they will consume all humans' souls and you'll die.
-But, be careful, the angels are here to treat you and the citizens under your protection, DO NOT kill them, or you'll also die.
+In this version of the game, you are an archangel hunting the demons.
+Your mission, should you choose to accept it, is to prevent the demons leaving the Hell and going to the surface
+You must kill them all, and if you're not enough fast, they will consume all humans' souls and you'll die.
+But, be careful, the angels you'll see are here to escape, you just free them, so DO NOT kill those poor little creatures, or you'll also die.
