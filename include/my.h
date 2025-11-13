@@ -17,9 +17,9 @@ void my_putstr(char *str);
 void my_putchar(char c);
 int my_strlen(char const *str);
 
-void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite *sprite);
+void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite);
 void print_sprite(sfRenderWindow *window, sfIntRect *rec, sfClock *clock);
-void general_behaviour(sfRenderWindow *window, sfEvent *event, sfSprite *sprite);
+void general_behaviour(sfRenderWindow *window, sfEvent *event, sfSprite **sprite);
 
 typedef struct window_s {
     int width;

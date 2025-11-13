@@ -12,7 +12,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 
-void general_behaviour(sfRenderWindow *window, sfEvent *event, sfSprite *sprite)
+void general_behaviour(sfRenderWindow *window, sfEvent *event, sfSprite **sprite)
 {
     if (sfRenderWindow_pollEvent(window, event)){
         analyse_events(window, *event, sprite);
