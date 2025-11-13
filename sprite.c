@@ -47,12 +47,14 @@ void print_sprite(sfRenderWindow *window, sfIntRect *rect, sfClock *clock)
         sfRenderWindow_drawSprite(window, sprite, NULL);
         my_time = sfClock_getElapsedTime(clock);
         seconds = my_time.microseconds / 1000000.0;
-        if (seconds > 0.1){
+        if (seconds > 0.5){
             move_rect(rect, 110, 330);
             move_sprite(sprite, rand() % 40 - rand() % 50, rand() % 40 + 10);
             sfClock_restart(clock);
         }
-        general_behaviour(window, &event, sprite);
+        general_behaviour(window, &event, &sprite);
+        if (sprite == NULL)
+            break;
     }
     sfSprite_destroy(sprite);
     sfTexture_destroy(texture);
