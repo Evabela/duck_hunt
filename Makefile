@@ -7,6 +7,7 @@
 
 SRC =	main.c \
 	events.c \
+	initialize_all.c \
 	sprite.c
 
 OBJ = 	$(SRC:.c=.o)
@@ -17,7 +18,7 @@ all:	$(NAME)
 
 $(NAME):	$(OBJ)
 	cd lib/ && $(MAKE)
-	epiclang -o $(NAME) $(OBJ) -Llib -lmy -l csfml-graphics
+	epiclang -o $(NAME) $(OBJ) -Llib -lmy -l csfml-graphics -l csfml-system
 
 clean:
 	rm -f $(OBJ)
