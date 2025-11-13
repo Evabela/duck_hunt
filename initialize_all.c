@@ -29,7 +29,7 @@ sprite_t *initialize_demons(void)
 {
     sprite_t *demon;
     frames_t *frames_demon;
-    char **list_frame = {"Assets/dem1.png",
+    char *list_frame[13] = {"Assets/dem1.png",
         "Assets/dem2.png", "Assets/dem2.png",
         "Assets/dem3.png", "Assets/dem3.png",
         "Assets/dem4.png", "Assets/dem4.png",
@@ -37,10 +37,13 @@ sprite_t *initialize_demons(void)
         "Assets/dem5.png", "Assets/dem4.png",
         "Assets/dem3.png", "Assets/dem2.png"};
     
-    frames_demon = initialize_animation(list_frame, 7);
+    frames_demon = initialize_animation(list_frame, 13);
     demon->alive = 1;
     demon->costume = frames_demon;
-    demon->dimension_sq = 80;
+    demon->rect.height = 80;
+    demon->rect.width = 80;
+    demon->rect.left = 0;
+    demon->rect.top = 0;
     return demon;
 }
 
