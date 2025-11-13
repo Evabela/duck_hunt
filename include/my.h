@@ -22,12 +22,13 @@ void print_sprite(sfRenderWindow *window, sfIntRect *rec, sfClock *clock);
 
 typedef struct frames_s {
     char *file_name;
-    frames_t *next;
+    struct frames_s *next;
 } frames_t;
 
 typedef struct sprite_s {
     sfVector2f pos;
-    frames_t costume;
+    int dimension_sq;
+    frames_t *costume;
     int alive;
 } sprite_t;
 
