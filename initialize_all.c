@@ -43,3 +43,9 @@ sprite_t *initialize_demons(void)
     demon->dimension_sq = 80;
     return demon;
 }
+
+void new_game_init_player(player_t *player)
+{
+    player->act_kills = 0;
+    player->lifes = 5;
+}
