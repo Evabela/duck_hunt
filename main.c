@@ -12,12 +12,10 @@
 #include <fcntl.h>
 #include <unistd.h>
 
-void normal_behavior( sfRenderWindow *window)
+void general_behaviour(sfRenderWindow *window, sfEvent *event, sfSprite *sprite)
 {
-    sfEvent event;
-
-    if (sfRenderWindow_pollEvent(window, &event)){
-            analyse_events(window, event, NULL);
+    if (sfRenderWindow_pollEvent(window, event)){
+        analyse_events(window, *event, sprite);
     }
     sfRenderWindow_display(window);
 }
@@ -28,8 +26,7 @@ int play_game(int width, int height)
     sfVideoMode video_mode = {width, height, 32};
     sfClock *clock;
     sfIntRect demon = {0, 0, 110, 110};
-    sfIntRect angel = {0, 0, 100, 100};
-    sfSprite *sprite;
+    sfEvent event;
 
     clock = sfClock_create();
     window = sfRenderWindow_create(video_mode,
@@ -37,7 +34,7 @@ int play_game(int width, int height)
     while (sfRenderWindow_isOpen(window)){
         sfRenderWindow_clear(window, sfBlack);
         print_sprite(window, &demon, clock);
-        normal_behavior(window);
+        general_behaviour(window, &event, NULL);
     }
     sfRenderWindow_destroy(window);
     return 0;
