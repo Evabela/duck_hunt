@@ -12,11 +12,20 @@
 #include <fcntl.h>
 #include <unistd.h>
 
+void normal_behavior( sfRenderWindow *window)
+{
+    sfEvent event;
+
+    if (sfRenderWindow_pollEvent(window, &event)){
+            analyse_events(window, event, NULL);
+    }
+    sfRenderWindow_display(window);
+}
+
 int play_game(int width, int height)
 {
     sfRenderWindow *window;
     sfVideoMode video_mode = {width, height, 32};
-    sfEvent event;
     sfClock *clock;
     sfIntRect demon = {0, 0, 110, 110};
     sfIntRect angel = {0, 0, 100, 100};
@@ -27,12 +36,8 @@ int play_game(int width, int height)
         "The Celestial hunter", sfDefaultStyle, 0);
     while (sfRenderWindow_isOpen(window)){
         sfRenderWindow_clear(window, sfBlack);
-        sprite = print_sprite(window, &demon, clock);
-        if (sfRenderWindow_pollEvent(window, &event)){
-            analyse_events(window, event, sprite);
-        }
-        sfRenderWindow_display(window);
-        sfSprite_destroy(sprite);
+        print_sprite(window, &demon, clock);
+        normal_behavior(window);
     }
     sfRenderWindow_destroy(window);
     return 0;
