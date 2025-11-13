@@ -18,6 +18,23 @@ void my_putchar(char c);
 int my_strlen(char const *str);
 
 void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite *sprite);
-sfSprite *print_sprite(sfRenderWindow *window, sfIntRect *rec, sfClock *clock);
+void print_sprite(sfRenderWindow *window, sfIntRect *rec, sfClock *clock);
+
+typedef struct frames_s {
+    char *file_name;
+    frames_t *next;
+} frames_t;
+
+typedef struct sprite_s {
+    sfVector2f pos;
+    frames_t costume;
+    int alive;
+} sprite_t;
+
+typedef struct player_s {
+    int lifes;
+    int max_kills;
+    int act_kills;
+} player_t;
 
 #endif /* MY_ */
