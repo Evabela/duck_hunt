@@ -18,9 +18,17 @@ void manage_mouse_clicks(sfMouseButtonEvent *event, sfSprite **sprite)
     if (x_m >= x_sp && x_m <= x_sp + width &&
         y_m >= y_sp && y_m <= y_sp + width){
         my_putstr("Sprite touched\n");
-        sfSprite_destroy(*sprite);
-        *sprite = NULL;
     }
+}
+
+void resize_window(sfRenderWindow *window, sfEvent event)
+{
+    sfFloatRect camera = {0, 0, event.size.width, event.size.height};
+    sfView *view;
+
+    view = sfView_createFromRect(camera);
+    sfRenderWindow_setView(window, view);
+    sfView_destroy(view);
 }
 
 void close_window(sfRenderWindow *window)
@@ -30,9 +38,10 @@ void close_window(sfRenderWindow *window)
 
 void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite *sprite)
 {
-    if (event.type == sfEvtMouseButtonPressed && sprite != NULL){
+    if (event.type == sfEvtMouseButtonPressed && sprite != NULL)
         manage_mouse_clicks(&event.mouseButton, &sprite);
-    }
     if (event.type == sfEvtClosed)
         close_window(window);
+    if (event.type == sfEvtResized)
+        resize_window(window, event);
 }
