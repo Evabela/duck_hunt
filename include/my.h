@@ -22,10 +22,11 @@ typedef struct frames_s {
 } frames_t;
 
 typedef struct sprite_s {
+    sfSprite *sprite;
+    sfTexture *texture;
     sfVector2f pos;
     sfIntRect rect;
     frames_t *costume;
-    int alive;
 } sprite_t;
 
 typedef struct player_s {
@@ -45,5 +46,6 @@ void print_sprite(sfRenderWindow *window, sfIntRect *rec, sfClock *clock);
 void general_behaviour(sfRenderWindow *window, sfEvent *event, sfSprite **sprite);
 
 sprite_t initialize_demons(void);
+void destroy_sprite(sprite_t **sprite);
 
 #endif /* MY_ */
