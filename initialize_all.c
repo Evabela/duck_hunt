@@ -7,6 +7,7 @@
 
 #include "include/my.h"
 #include <stdlib.h>
+#include <time.h>
 
 static void initialize_animation(char **list_frame, int nb_frame, frames_t **frames)
 {
@@ -29,10 +30,12 @@ static void initialize_animation(char **list_frame, int nb_frame, frames_t **fra
     *frames = first;
 }
 
-sprite_t initialize_demons(void)
+sprite_t initialize_demons(sfRenderWindow *window)
 {
     sprite_t demon;
-    frames_t *frames_demon;
+    sfSprite *sprite_dem;
+    sfTexture *texture_dem = NULL;
+    frames_t *frames_demon = NULL;
     char *list_frame[13] = {"Assets/dem1.png",
         "Assets/dem2.png", "Assets/dem2.png",
         "Assets/dem3.png", "Assets/dem3.png",
@@ -41,12 +44,15 @@ sprite_t initialize_demons(void)
         "Assets/dem5.png", "Assets/dem4.png",
         "Assets/dem3.png", "Assets/dem2.png"};
     
+    srand(time(NULL));
     initialize_animation(list_frame, 13, &frames_demon);
     demon.costume = frames_demon;
     demon.rect.height = 80;
     demon.rect.width = 80;
     demon.rect.left = 0;
     demon.rect.top = 0;
+    demon.pos.x = rand() % (sfRenderWindow_getSize(window).x - demon.rect.width);
+    demon.pos.y = sfRenderWindow_getSize(window).y * 2 / 3;
     return demon;
 }
 
@@ -74,6 +80,8 @@ static void destroy_anim(frames_t **animation)
 void destroy_sprite(sprite_t **sprite)
 {
     destroy_anim(&((*sprite)->costume));
+    sfSprite_destroy((*sprite)->sprite);
+    sfTexture_destroy((*sprite)->texture);
     free(*sprite);
     *sprite = NULL;
 }
