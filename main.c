@@ -25,7 +25,6 @@ int play_game(int width, int height)
     sfRenderWindow *window;
     sfVideoMode video_mode = {width, height, 32};
     sfClock *clock;
-    sfIntRect demon = {0, 0, 110, 110};
     sfEvent event;
 
     clock = sfClock_create();
@@ -33,7 +32,7 @@ int play_game(int width, int height)
         "The Celestial hunter", sfDefaultStyle, 0);
     while (sfRenderWindow_isOpen(window)){
         sfRenderWindow_clear(window, sfBlack);
-        print_sprite(window, &demon, clock);
+        print_sprite(window, clock);
         general_behaviour(window, &event, NULL);
     }
     sfRenderWindow_destroy(window);
