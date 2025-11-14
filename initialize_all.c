@@ -8,23 +8,25 @@
 #include "include/my.h"
 #include <stdlib.h>
 
-static frames_t *initialize_animation(char **list_frame, int nb_frame)
+static void initialize_animation(char **list_frame, int nb_frame, frames_t **frames)
 {
-    frames_t *frames;
+    frames_t *element;
     frames_t *first;
 
-    for (int i = 0; i < nb_frame; i++){
-        frames = malloc(sizeof(frames_t));
-        frames->file_name = list_frame[i];
-        frames->next = frames;
+    element = malloc(sizeof(frames_t));
+    element->file_name = list_frame[0];
+    element->next = NULL;
+    *frames = element;
+    first = *frames;
+    for (int i = 1; i < nb_frame; i++){
+        element = malloc(sizeof(frames_t));
+        element->file_name = list_frame[i];
+        element->next = NULL;
+        (*frames)->next = element;
+        *frames = element;
     }
-    frames->next = NULL;
-    first = frames;
-    while (frames->next != NULL){
-        frames->next;
-    }
-    frames->next = first;
-    return frames;
+    (*frames)->next = first;
+    *frames = first;
 }
 
 sprite_t initialize_demons(void)
@@ -39,8 +41,7 @@ sprite_t initialize_demons(void)
         "Assets/dem5.png", "Assets/dem4.png",
         "Assets/dem3.png", "Assets/dem2.png"};
     
-    frames_demon = initialize_animation(list_frame, 13);
-    demon.alive = 1;
+    initialize_animation(list_frame, 13, &frames_demon);
     demon.costume = frames_demon;
     demon.rect.height = 80;
     demon.rect.width = 80;
@@ -53,4 +54,26 @@ void new_game_init_player(player_t *player)
 {
     player->act_kills = 0;
     player->lifes = 5;
+}
+
+static void destroy_anim(frames_t **animation)
+{
+    frames_t *head = *animation;
+    frames_t *current = head->next;
+    frames_t *next = NULL;
+
+    while (current != head){
+        next = current->next;
+        free(current);
+        current = next;
+    }
+    free(head);
+    *animation = NULL;
+}
+
+void destroy_sprite(sprite_t **sprite)
+{
+    destroy_anim(&((*sprite)->costume));
+    free(*sprite);
+    *sprite = NULL;
 }
