@@ -11,16 +11,6 @@
 #ifndef MY_
     #define MY_
 
-int my_put_nbr(int nb);
-void my_puterror(char *str);
-void my_putstr(char *str);
-void my_putchar(char c);
-int my_strlen(char const *str);
-
-void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite);
-void print_sprite(sfRenderWindow *window, sfIntRect *rec, sfClock *clock);
-void general_behaviour(sfRenderWindow *window, sfEvent *event, sfSprite **sprite);
-
 typedef struct window_s {
     int width;
     int height;
@@ -43,5 +33,17 @@ typedef struct player_s {
     int max_kills;
     int act_kills;
 } player_t;
+
+int my_put_nbr(int nb);
+void my_puterror(char *str);
+void my_putstr(char *str);
+void my_putchar(char c);
+int my_strlen(char const *str);
+
+void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite);
+void print_sprite(sfRenderWindow *window, sfIntRect *rec, sfClock *clock);
+void general_behaviour(sfRenderWindow *window, sfEvent *event, sfSprite **sprite);
+
+sprite_t initialize_demons(void);
 
 #endif /* MY_ */
