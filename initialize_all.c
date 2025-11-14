@@ -54,10 +54,13 @@ sprite_t initialize_demons(sfRenderWindow *window)
     return demon;
 }
 
-void new_game_init_player(player_t *player)
+player_t new_game_init_player(void)
 {
-    player->act_kills = 0;
-    player->lifes = 5;
+    player_t player;
+
+    player.act_kills = 0;
+    player.lifes = 5;
+    return player;
 }
 
 static void destroy_anim(frames_t **animation)

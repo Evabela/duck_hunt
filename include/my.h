@@ -11,11 +11,6 @@
 #ifndef MY_
     #define MY_
 
-typedef struct window_s {
-    int width;
-    int height;
-} window_t;
-
 typedef struct frames_s {
     char *file_name;
     struct frames_s *next;
@@ -42,11 +37,12 @@ void my_putchar(char c);
 int my_strlen(char const *str);
 
 void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite);
-void print_sprite(sfRenderWindow *window, sfClock *clock);
+void print_sprite(sfRenderWindow *window, sfClock *clock, player_t **player);
 void general_behaviour(sfRenderWindow *window,
     sfEvent *event, sfSprite **sprite);
 
 sprite_t initialize_demons(sfRenderWindow *window);
 void destroy_sprite(sprite_t **sprite);
+player_t new_game_init_player(void);
 
 #endif /* MY_ */

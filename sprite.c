@@ -21,7 +21,7 @@ void move_sprite(sfSprite *sprite, int rand_x, int rand_y)
     sfSprite_move(sprite, offset);
 }
 
-void print_sprite(sfRenderWindow *window, sfClock *clock)
+void print_sprite(sfRenderWindow *window, sfClock *clock, player_t **player)
 {
     sfTime my_time;
     sfEvent event;
@@ -49,8 +49,10 @@ void print_sprite(sfRenderWindow *window, sfClock *clock)
             sfClock_restart(clock);
         }
         general_behaviour(window, &event, &(*demon).sprite);
-        if ((*demon).sprite == NULL)
+        if ((*demon).sprite == NULL){
+            (*player)->act_kills += 1;
             break;
+        }
     }
     destroy_sprite(&demon);
 }
