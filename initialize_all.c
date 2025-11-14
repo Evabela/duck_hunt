@@ -18,16 +18,18 @@ static frames_t *initialize_animation(char **list_frame, int nb_frame)
         frames->file_name = list_frame[i];
         frames->next = frames;
     }
+    frames->next = NULL;
     first = frames;
-    while (frames->next != NULL)
+    while (frames->next != NULL){
         frames->next;
+    }
     frames->next = first;
     return frames;
 }
 
-sprite_t *initialize_demons(void)
+sprite_t initialize_demons(void)
 {
-    sprite_t *demon;
+    sprite_t demon;
     frames_t *frames_demon;
     char *list_frame[13] = {"Assets/dem1.png",
         "Assets/dem2.png", "Assets/dem2.png",
@@ -38,12 +40,12 @@ sprite_t *initialize_demons(void)
         "Assets/dem3.png", "Assets/dem2.png"};
     
     frames_demon = initialize_animation(list_frame, 13);
-    demon->alive = 1;
-    demon->costume = frames_demon;
-    demon->rect.height = 80;
-    demon->rect.width = 80;
-    demon->rect.left = 0;
-    demon->rect.top = 0;
+    demon.alive = 1;
+    demon.costume = frames_demon;
+    demon.rect.height = 80;
+    demon.rect.width = 80;
+    demon.rect.left = 0;
+    demon.rect.top = 0;
     return demon;
 }
 
