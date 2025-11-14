@@ -9,7 +9,8 @@
 #include <stdlib.h>
 #include <time.h>
 
-static void initialize_animation(char **list_frame, int nb_frame, frames_t **frames)
+static void initialize_animation(char **list_frame,
+    int nb_frame, frames_t **frames)
 {
     frames_t *element;
     frames_t *first;
@@ -33,17 +34,13 @@ static void initialize_animation(char **list_frame, int nb_frame, frames_t **fra
 sprite_t initialize_demons(sfRenderWindow *window)
 {
     sprite_t demon;
-    sfSprite *sprite_dem;
-    sfTexture *texture_dem = NULL;
-    frames_t *frames_demon = NULL;
-    char *list_frame[13] = {"Assets/dem1.png",
-        "Assets/dem2.png", "Assets/dem2.png",
-        "Assets/dem3.png", "Assets/dem3.png",
-        "Assets/dem4.png", "Assets/dem4.png",
-        "Assets/dem5.png", "Assets/dem5.png",
-        "Assets/dem5.png", "Assets/dem4.png",
+    frames_t *frames_demon;
+    char *list_frame[13] = {"Assets/dem1.png", "Assets/dem2.png",
+        "Assets/dem2.png", "Assets/dem3.png", "Assets/dem3.png",
+        "Assets/dem4.png", "Assets/dem4.png", "Assets/dem5.png",
+        "Assets/dem5.png", "Assets/dem5.png", "Assets/dem4.png",
         "Assets/dem3.png", "Assets/dem2.png"};
-    
+
     srand(time(NULL));
     initialize_animation(list_frame, 13, &frames_demon);
     demon.costume = frames_demon;
@@ -51,7 +48,8 @@ sprite_t initialize_demons(sfRenderWindow *window)
     demon.rect.width = 80;
     demon.rect.left = 0;
     demon.rect.top = 0;
-    demon.pos.x = rand() % (sfRenderWindow_getSize(window).x - demon.rect.width);
+    demon.pos.x = rand() %
+        (sfRenderWindow_getSize(window).x - demon.rect.width);
     demon.pos.y = sfRenderWindow_getSize(window).y * 2 / 3;
     return demon;
 }
