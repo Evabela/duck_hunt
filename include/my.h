@@ -42,10 +42,10 @@ void my_putchar(char c);
 int my_strlen(char const *str);
 
 void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite);
-void print_sprite(sfRenderWindow *window, sfIntRect *rec, sfClock *clock);
+void print_sprite(sfRenderWindow *window, sfClock *clock);
 void general_behaviour(sfRenderWindow *window, sfEvent *event, sfSprite **sprite);
 
-sprite_t initialize_demons(void);
+sprite_t initialize_demons(sfRenderWindow *window);
 void destroy_sprite(sprite_t **sprite);
 
 #endif /* MY_ */
