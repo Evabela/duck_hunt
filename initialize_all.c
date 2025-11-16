@@ -19,8 +19,8 @@ sprite_t initialize_demons(sfRenderWindow *window)
     demon.sprite = sfSprite_create();
     demon.pos_max = 1040;
     demon.pos.x = rand() %
-        (sfRenderWindow_getSize(window).x - demon.rect.width);
-    demon.pos.y = sfRenderWindow_getSize(window).y * 2 / 3;
+        (800 - demon.rect.width);
+    demon.pos.y = 600 * 2 / 3;
     return demon;
 }
 
