@@ -12,10 +12,11 @@
 #include <fcntl.h>
 #include <unistd.h>
 
-void general_behaviour(sfRenderWindow *window, sfEvent *event, sfSprite **sprite)
+void general_behaviour(sfRenderWindow *window, sfSprite **sprite)
 {
-    if (sfRenderWindow_pollEvent(window, event)){
-        analyse_events(window, *event, sprite);
+    sfEvent event;
+    if (sfRenderWindow_pollEvent(window, &event)){
+        analyse_events(window, event, sprite);
     }
     sfRenderWindow_display(window);
 }
@@ -25,22 +26,25 @@ int play_game(int width, int height)
     sfRenderWindow *window;
     sfVideoMode video_mode = {width, height, 32};
     sfClock *clock;
-    sfEvent event;
     player_t *player = malloc(sizeof(player_t));
+    sprite_t *cursor = malloc(sizeof(sprite_t));
 
     clock = sfClock_create();
     (*player) = new_game_init_player();
     player->max_kills = 0;
+    (*cursor) = initialize_cursor();
     window = sfRenderWindow_create(video_mode,
         "The Celestial hunter", sfDefaultStyle, 0);
+    sfRenderWindow_setMouseCursorVisible(window, sfTrue);
     while (sfRenderWindow_isOpen(window)){
         sfRenderWindow_clear(window, sfBlack);
         print_sprite(window, clock, &player);
         if (player->act_kills > player->max_kills)
             player->max_kills = player->act_kills;
-        general_behaviour(window, &event, NULL);
+        general_behaviour(window, NULL);
     }
     sfRenderWindow_destroy(window);
+    destroy_sprite(&cursor);
     return 0;
 }
 

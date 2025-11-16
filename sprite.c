@@ -33,7 +33,6 @@ void print_sprite(sfRenderWindow *window, sfClock *clock, player_t **player)
 
     srand(time(NULL));
     *demon = initialize_demons(window);
-    demon->sprite = sfSprite_create();
     sfSprite_setPosition((*demon).sprite, demon->pos);
     while (sfSprite_getPosition((*demon).sprite).y > 0){
         sfRenderWindow_clear(window, sfBlack);
@@ -47,7 +46,7 @@ void print_sprite(sfRenderWindow *window, sfClock *clock, player_t **player)
             move_sprite((*demon).sprite, rand() % 5 - rand() % 10, rand() % 10 + 5);
             sfClock_restart(clock);
         }
-        general_behaviour(window, &event, &(*demon).sprite);
+        general_behaviour(window, &(*demon).sprite);
         if ((*demon).sprite == NULL){
             (*player)->act_kills += 1;
             break;

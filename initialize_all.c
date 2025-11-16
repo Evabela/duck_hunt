@@ -14,16 +14,26 @@ sprite_t initialize_demons(sfRenderWindow *window)
     sprite_t demon;
 
     srand(time(NULL));
-    demon.rect.height = 80;
-    demon.rect.width = 80;
-    demon.rect.left = 0;
-    demon.rect.top = 0;
+    demon.rect = (sfIntRect) {0, 0, 80, 80};
     demon.texture = sfTexture_createFromFile("Assets/demons_spritesheet.png", NULL);
+    demon.sprite = sfSprite_create();
     demon.pos_max = 1040;
     demon.pos.x = rand() %
         (sfRenderWindow_getSize(window).x - demon.rect.width);
     demon.pos.y = sfRenderWindow_getSize(window).y * 2 / 3;
     return demon;
+}
+
+sprite_t initialize_cursor(void)
+{
+    sprite_t cursor;
+
+    cursor.rect = (sfIntRect) {0, 0, 100, 100};
+    cursor.texture = sfTexture_createFromFile("Assets/cursor_spritesheet.png", NULL);
+    cursor.pos_max = 900;
+    cursor.pos = (sfVector2f) {0, 0};
+    cursor.sprite = sfSprite_create();
+    return cursor;
 }
 
 player_t new_game_init_player(void)

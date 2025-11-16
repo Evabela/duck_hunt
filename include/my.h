@@ -34,9 +34,10 @@ int my_strlen(char const *str);
 void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite);
 void print_sprite(sfRenderWindow *window, sfClock *clock, player_t **player);
 void general_behaviour(sfRenderWindow *window,
-    sfEvent *event, sfSprite **sprite);
+    sfSprite **sprite);
 
 sprite_t initialize_demons(sfRenderWindow *window);
+sprite_t initialize_cursor(void);
 void destroy_sprite(sprite_t **sprite);
 player_t new_game_init_player(void);
 
