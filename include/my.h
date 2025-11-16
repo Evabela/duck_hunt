@@ -11,17 +11,12 @@
 #ifndef MY_
     #define MY_
 
-typedef struct frames_s {
-    char *file_name;
-    sfTexture *texture;
-    struct frames_s *next;
-} frames_t;
-
 typedef struct sprite_s {
     sfSprite *sprite;
     sfVector2f pos;
     sfIntRect rect;
-    frames_t *costume;
+    int pos_max;
+    sfTexture *texture;
 } sprite_t;
 
 typedef struct player_s {

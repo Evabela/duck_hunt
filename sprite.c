@@ -11,7 +11,9 @@
 
 void move_rect(sprite_t **sprite_d)
 {
-    (*sprite_d)->costume = (*sprite_d)->costume->next;
+    (*sprite_d)->rect.left += (*sprite_d)->rect.width;
+    if ((*sprite_d)->rect.left >= (*sprite_d)->pos_max)
+        (*sprite_d)->rect.left = 0;
 }
 
 void move_sprite(sfSprite *sprite, int rand_x, int rand_y)
@@ -35,7 +37,8 @@ void print_sprite(sfRenderWindow *window, sfClock *clock, player_t **player)
     sfSprite_setPosition((*demon).sprite, demon->pos);
     while (sfSprite_getPosition((*demon).sprite).y > 0){
         sfRenderWindow_clear(window, sfBlack);
-        sfSprite_setTexture(demon->sprite, demon->costume->texture, sfTrue);
+        sfSprite_setTexture(demon->sprite, demon->texture, sfTrue);
+        sfSprite_setTextureRect(demon->sprite, demon->rect);
         sfRenderWindow_drawSprite(window, demon->sprite, NULL);
         my_time = sfClock_getElapsedTime(clock);
         seconds = my_time.microseconds / 1000000.0;
