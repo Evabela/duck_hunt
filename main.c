@@ -7,14 +7,32 @@
 
 #include "include/my.h"
 #include <stdlib.h>
-#include <SFML/Graphics/Sprite.h>
-#include <SFML/Graphics.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <time.h>
+
+void update_cursor(sfRenderWindow *window, sprite_t **cursor, sfClock *clock)
+{
+    sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(window);
+    sfVector2f pos_cursor = {mouse_pos.x, mouse_pos.y};
+    sfTime my_time;
+    float seconds = 0;
+
+    sfSprite_setTexture((*cursor)->sprite, (*cursor)->texture, sfTrue);
+    sfSprite_setTextureRect((*cursor)->sprite, (*cursor)->rect);
+    sfSprite_setPosition((*cursor)->sprite, pos_cursor);
+    sfRenderWindow_drawSprite(window, (*cursor)->sprite, NULL);
+    my_time = sfClock_getElapsedTime(clock);
+    seconds = my_time.microseconds / 1000000.0;
+    if (seconds > 0.07){
+        move_rect(cursor);
+    }
+}
 
 void general_behaviour(sfRenderWindow *window, sfSprite **sprite)
 {
     sfEvent event;
+
     if (sfRenderWindow_pollEvent(window, &event)){
         analyse_events(window, event, sprite);
     }
@@ -35,10 +53,10 @@ int play_game(int width, int height)
     (*cursor) = initialize_cursor();
     window = sfRenderWindow_create(video_mode,
         "The Celestial hunter", sfDefaultStyle, 0);
-    sfRenderWindow_setMouseCursorVisible(window, sfTrue);
+    sfRenderWindow_setMouseCursorVisible(window, sfFalse);
     while (sfRenderWindow_isOpen(window)){
         sfRenderWindow_clear(window, sfBlack);
-        print_sprite(window, clock, &player);
+        print_sprite(window, clock, &player, &cursor);
         if (player->act_kills > player->max_kills)
             player->max_kills = player->act_kills;
         general_behaviour(window, NULL);

@@ -23,11 +23,11 @@ void move_sprite(sfSprite *sprite, int rand_x, int rand_y)
     sfSprite_move(sprite, offset);
 }
 
-void print_sprite(sfRenderWindow *window, sfClock *clock, player_t **player)
+void print_sprite(sfRenderWindow *window, sfClock *clock, player_t **player, sprite_t **cursor)
 {
     sfTime my_time;
     sfEvent event;
-    float seconds;
+    float seconds = 0;
     sprite_t *demon = malloc(sizeof(sprite_t));
     sfVector2f scale_demon = {1, 1};
 
@@ -41,6 +41,7 @@ void print_sprite(sfRenderWindow *window, sfClock *clock, player_t **player)
         sfRenderWindow_drawSprite(window, demon->sprite, NULL);
         my_time = sfClock_getElapsedTime(clock);
         seconds = my_time.microseconds / 1000000.0;
+        update_cursor(window, cursor, clock);
         if (seconds > 0.07){
             move_rect(&demon);
             move_sprite((*demon).sprite, rand() % 5 - rand() % 10, rand() % 10 + 5);
