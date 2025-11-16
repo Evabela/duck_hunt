@@ -24,6 +24,10 @@ clean:
 	rm -f $(OBJ)
 	cd lib/ && $(MAKE) clean
 
+debug:	$(OBJ)
+	cd lib/ && $(MAKE)
+	epiclang -o $(NAME) $(OBJ) -d -Llib -lmy -l csfml-graphics -l csfml-system
+	gdb $(NAME)
 
 fclean:	clean
 	rm -f $(NAME)
