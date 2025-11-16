@@ -27,23 +27,19 @@ void print_sprite(sfRenderWindow *window, sfClock *clock, player_t **player)
     sfEvent event;
     float seconds;
     sprite_t *demon = malloc(sizeof(sprite_t));
+    sfVector2f scale_demon = {1, 1};
 
     srand(time(NULL));
-    (*demon) = initialize_demons(window);
-    (*demon).texture = sfTexture_createFromFile((*demon).costume->file_name, NULL);
-    (*demon).sprite = sfSprite_create();
-    sfSprite_setTexture((*demon).sprite, (*demon).texture, sfTrue);
+    *demon = initialize_demons(window);
+    demon->sprite = sfSprite_create();
     sfSprite_setPosition((*demon).sprite, demon->pos);
-    sfRenderWindow_drawSprite(window, (*demon).sprite, NULL);
     while (sfSprite_getPosition((*demon).sprite).y > 0){
         sfRenderWindow_clear(window, sfBlack);
-        sfTexture_destroy((*demon).texture);
-        (*demon).texture = sfTexture_createFromFile((*demon).costume->file_name, NULL);
-        sfSprite_setTexture((*demon).sprite, (*demon).texture, sfTrue);
-        sfRenderWindow_drawSprite(window, (*demon).sprite, NULL);
+        sfSprite_setTexture(demon->sprite, demon->costume->texture, sfTrue);
+        sfRenderWindow_drawSprite(window, demon->sprite, NULL);
         my_time = sfClock_getElapsedTime(clock);
         seconds = my_time.microseconds / 1000000.0;
-        if (seconds > 0.1){
+        if (seconds > 0.07){
             move_rect(&demon);
             move_sprite((*demon).sprite, rand() % 5 - rand() % 10, rand() % 10 + 5);
             sfClock_restart(clock);

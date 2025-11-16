@@ -23,6 +23,7 @@ static void initialize_animation(char **list_frame,
     for (int i = 1; i < nb_frame; i++){
         element = malloc(sizeof(frames_t));
         element->file_name = list_frame[i];
+        element->texture = sfTexture_createFromFile(element->file_name, NULL);
         element->next = NULL;
         (*frames)->next = element;
         *frames = element;
@@ -71,6 +72,7 @@ static void destroy_anim(frames_t **animation)
 
     while (current != head){
         next = current->next;
+        sfTexture_destroy(current->texture);
         free(current);
         current = next;
     }
@@ -82,7 +84,6 @@ void destroy_sprite(sprite_t **sprite)
 {
     destroy_anim(&((*sprite)->costume));
     sfSprite_destroy((*sprite)->sprite);
-    sfTexture_destroy((*sprite)->texture);
     free(*sprite);
     *sprite = NULL;
 }

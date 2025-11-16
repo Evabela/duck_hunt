@@ -13,12 +13,12 @@
 
 typedef struct frames_s {
     char *file_name;
+    sfTexture *texture;
     struct frames_s *next;
 } frames_t;
 
 typedef struct sprite_s {
     sfSprite *sprite;
-    sfTexture *texture;
     sfVector2f pos;
     sfIntRect rect;
     frames_t *costume;
