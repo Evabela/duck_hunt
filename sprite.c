@@ -41,7 +41,6 @@ void print_sprite(sfRenderWindow *window, sfClock *clock, player_t **player, spr
         sfRenderWindow_drawSprite(window, demon->sprite, NULL);
         my_time = sfClock_getElapsedTime(clock);
         seconds = my_time.microseconds / 1000000.0;
-        update_cursor(window, cursor, clock);
         if (seconds > 0.07){
             move_rect(&demon);
             move_sprite((*demon).sprite, rand() % 5 - rand() % 10, rand() % 10 + 5);

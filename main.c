@@ -13,7 +13,6 @@
 
 void update_cursor(sfRenderWindow *window, sprite_t **cursor, sfClock *clock)
 {
-    sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(window);
     sfVector2f pos_cursor = {mouse_pos.x, mouse_pos.y};
     sfTime my_time;
     float seconds = 0;

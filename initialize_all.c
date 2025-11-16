@@ -34,7 +34,6 @@ sprite_t initialize_cursor(void)
     cursor.pos = (sfVector2f) {0, 0};
     cursor.sprite = sfSprite_create();
     sfSprite_setOrigin(cursor.sprite, (sfVector2f) {50, 50});
-    sfSprite_setScale(cursor.sprite, (sfVector2f) {1.5, 1.5});
     return cursor;
 }
 

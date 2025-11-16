@@ -35,7 +35,6 @@ void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite);
 void print_sprite(sfRenderWindow *window, sfClock *clock, player_t **player, sprite_t **cursor);
 void move_rect(sprite_t **sprite_d);
 void general_behaviour(sfRenderWindow *window, sfSprite **sprite);
-void update_cursor(sfRenderWindow *window, sprite_t **cursor, sfClock *clock);
 
 sprite_t initialize_demons(sfRenderWindow *window);
 sprite_t initialize_cursor(void);
