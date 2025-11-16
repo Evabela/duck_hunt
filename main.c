@@ -53,6 +53,7 @@ int play_game(int width, int height)
     (*cursor) = initialize_cursor();
     window = sfRenderWindow_create(video_mode,
         "The Celestial hunter", sfDefaultStyle, 0);
+    sfRenderWindow_setFramerateLimit(window, 120);
     sfRenderWindow_setMouseCursorVisible(window, sfFalse);
     while (sfRenderWindow_isOpen(window)){
         sfRenderWindow_clear(window, sfBlack);
