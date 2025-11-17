@@ -67,6 +67,7 @@ int play_game(int width, int height)
     destroy_sprite(&cursor);
     my_putstr("Player score : ");
     my_put_nbr(player->act_kills);
+    free(player);
     return 0;
 }
 
