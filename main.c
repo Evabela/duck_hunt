@@ -14,7 +14,8 @@
 void update_cursor(sfRenderWindow *window, sprite_t **cursor, sfClock *clock)
 {
     sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(window);
-    sfVector2f pos_cursor = sfRenderWindow_mapPixelToCoords(window, mouse_pos, NULL);
+    sfVector2f pos_cursor = sfRenderWindow_mapPixelToCoords(window,
+        mouse_pos, NULL);
     sfTime my_time;
     float seconds = 0;
 
@@ -41,8 +42,7 @@ void general_behaviour(sfRenderWindow *window, sfSprite **sprite)
 
 int play_game(int width, int height)
 {
-    sfRenderWindow *window;
-    sfVideoMode video_mode = {width, height, 32};
+    sfRenderWindow *window = initialize_window(width, height);
     sfClock *clock;
     player_t *player = malloc(sizeof(player_t));
     sprite_t *cursor = malloc(sizeof(sprite_t));
@@ -52,10 +52,6 @@ int play_game(int width, int height)
     player = new_game_init_player();
     player->max_kills = 0;
     cursor = initialize_cursor();
-    window = sfRenderWindow_create(video_mode,
-        "The Celestial hunter", sfDefaultStyle, 0);
-    sfRenderWindow_setFramerateLimit(window, 120);
-    sfRenderWindow_setMouseCursorVisible(window, sfFalse);
     while (sfRenderWindow_isOpen(window)){
         sfRenderWindow_clear(window, sfBlack);
         print_sprite(window, clock, &player, &cursor);
@@ -63,12 +59,7 @@ int play_game(int width, int height)
             player->max_kills = player->act_kills;
         general_behaviour(window, NULL);
     }
-    sfRenderWindow_destroy(window);
-    destroy_sprite(&cursor);
-    my_putstr("Player score : ");
-    my_put_nbr(player->act_kills);
-    my_putchar('\n');
-    free(player);
+    finish_programm(window, &player, &cursor);
     return 0;
 }
 
