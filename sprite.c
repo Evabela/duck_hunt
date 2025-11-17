@@ -9,6 +9,19 @@
 #include <stdlib.h>
 #include <time.h>
 
+static void verif_lifes(sfRenderWindow *window, int nb_life)
+{
+    sfTexture *pixels = sfTexture_createFromFile("Assets/heart.png", NULL);
+    sfSprite *heart = sfSprite_create();
+
+    sfSprite_setTexture(heart, pixels, sfTrue);
+    sfSprite_setScale(heart, (sfVector2f) {2, 2});
+    for (int i = 0; i < nb_life; i++){
+        sfSprite_move(heart, (sfVector2f) {i + 40, 0});
+        sfRenderWindow_drawSprite(window, heart, NULL);
+    }
+}
+
 void move_rect(sprite_t **sprite_d)
 {
     (*sprite_d)->rect.left += (*sprite_d)->rect.width;
@@ -62,6 +75,7 @@ void print_sprite(sfRenderWindow *window, sfClock *clock,
     while (sfSprite_getPosition(demon->sprite).y > 0){
         sfRenderWindow_clear(window, sfBlack);
         print_score(window, (*player)->act_kills);
+        verif_lifes(window, (*player)->lifes);
         set_char(&demon);
         sfRenderWindow_drawSprite(window, demon->sprite, NULL);
         update_cursor(window, cursor, clock);
@@ -71,6 +85,9 @@ void print_sprite(sfRenderWindow *window, sfClock *clock,
             (*player)->act_kills += 1;
             break;
         }
+    }
+    if (demon->sprite != NULL){
+        (*player)->lifes -= 1;
     }
     destroy_sprite(&demon);
 }
