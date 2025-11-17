@@ -14,7 +14,8 @@ sprite_t *initialize_demons(sfRenderWindow *window)
     sprite_t *demon = malloc(sizeof(sprite_t));
 
     demon->rect = (sfIntRect) {0, 0, 80, 80};
-    demon->texture = sfTexture_createFromFile("Assets/demons_spritesheet.png", NULL);
+    demon->texture = sfTexture_createFromFile("Assets/demons_spritesheet.png",
+        NULL);
     demon->sprite = sfSprite_create();
     demon->pos_max = 1040;
     demon->pos.x = rand() %
@@ -28,7 +29,8 @@ sprite_t *initialize_cursor(void)
     sprite_t *cursor = malloc(sizeof(sprite_t));
 
     cursor->rect = (sfIntRect) {0, 0, 100, 100};
-    cursor->texture = sfTexture_createFromFile("Assets/cursor_spritesheet.png", NULL);
+    cursor->texture = sfTexture_createFromFile("Assets/cursor_spritesheet.png",
+        NULL);
     cursor->pos_max = 900;
     cursor->pos = (sfVector2f) {0, 0};
     cursor->sprite = sfSprite_create();
@@ -46,10 +48,14 @@ player_t *new_game_init_player(void)
     return player;
 }
 
-void destroy_sprite(sprite_t **sprite)
+sfRenderWindow *initialize_window(int width, int height)
 {
-    sfSprite_destroy((*sprite)->sprite);
-    sfTexture_destroy((*sprite)->texture);
-    free(*sprite);
-    *sprite = NULL;
+    sfRenderWindow *window;
+    sfVideoMode video_mode = {width, height, 32};
+
+    window = sfRenderWindow_create(video_mode,
+        "The Celestial hunter", sfDefaultStyle, 0);
+    sfRenderWindow_setFramerateLimit(window, 120);
+    sfRenderWindow_setMouseCursorVisible(window, sfFalse);
+    return window;
 }
