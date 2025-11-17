@@ -21,8 +21,5 @@ void finish_programm(sfRenderWindow *window, player_t **player,
 {
     sfRenderWindow_destroy(window);
     destroy_sprite(cursor);
-    my_putstr("Player score : ");
-    my_put_nbr((*player)->act_kills);
-    my_putchar('\n');
     free(*player);
 }
