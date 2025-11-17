@@ -48,9 +48,10 @@ int play_game(int width, int height)
     sprite_t *cursor = malloc(sizeof(sprite_t));
 
     clock = sfClock_create();
-    (*player) = new_game_init_player();
+    srand(time(NULL));
+    player = new_game_init_player();
     player->max_kills = 0;
-    (*cursor) = initialize_cursor();
+    cursor = initialize_cursor();
     window = sfRenderWindow_create(video_mode,
         "The Celestial hunter", sfDefaultStyle, 0);
     sfRenderWindow_setFramerateLimit(window, 120);
@@ -64,6 +65,8 @@ int play_game(int width, int height)
     }
     sfRenderWindow_destroy(window);
     destroy_sprite(&cursor);
+    my_putstr("Player score : ");
+    my_put_nbr(player->act_kills);
     return 0;
 }
 

@@ -37,9 +37,9 @@ void move_rect(sprite_t **sprite_d);
 void general_behaviour(sfRenderWindow *window, sfSprite **sprite);
 void update_cursor(sfRenderWindow *window, sprite_t **cursor, sfClock *clock);
 
-sprite_t initialize_demons(sfRenderWindow *window);
-sprite_t initialize_cursor(void);
+sprite_t *initialize_demons(sfRenderWindow *window);
+sprite_t *initialize_cursor(void);
 void destroy_sprite(sprite_t **sprite);
-player_t new_game_init_player(void);
+player_t *new_game_init_player(void);
 
 #endif /* MY_ */

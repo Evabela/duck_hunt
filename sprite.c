@@ -29,12 +29,10 @@ void print_sprite(sfRenderWindow *window, sfClock *clock, player_t **player, spr
     sfEvent event;
     float seconds = 0;
     sprite_t *demon = malloc(sizeof(sprite_t));
-    sfVector2f scale_demon = {1, 1};
 
-    srand(time(NULL));
-    *demon = initialize_demons(window);
-    sfSprite_setPosition((*demon).sprite, demon->pos);
-    while (sfSprite_getPosition((*demon).sprite).y > 0){
+    demon = initialize_demons(window);
+    sfSprite_setPosition(demon->sprite, demon->pos);
+    while (sfSprite_getPosition(demon->sprite).y > 0){
         sfRenderWindow_clear(window, sfBlack);
         sfSprite_setTexture(demon->sprite, demon->texture, sfTrue);
         sfSprite_setTextureRect(demon->sprite, demon->rect);
@@ -44,11 +42,15 @@ void print_sprite(sfRenderWindow *window, sfClock *clock, player_t **player, spr
         update_cursor(window, cursor, clock);
         if (seconds > 0.07){
             move_rect(&demon);
-            move_sprite((*demon).sprite, rand() % 5 - rand() % 10, rand() % 10 + 5);
+            move_sprite(demon->sprite, rand() % 5 - rand() % 10, rand() % 10 + 5);
             sfClock_restart(clock);
         }
-        general_behaviour(window, &(*demon).sprite);
-        if ((*demon).sprite == NULL){
+        if (sfSprite_getPosition(demon->sprite).x < 0)
+            sfSprite_setPosition(demon->sprite, (sfVector2f) {0, sfSprite_getPosition(demon->sprite).y});
+        if (sfSprite_getPosition(demon->sprite).x > 720)
+            sfSprite_setPosition(demon->sprite, (sfVector2f) {720, sfSprite_getPosition(demon->sprite).y});
+        general_behaviour(window, &demon->sprite);
+        if (demon->sprite == NULL){
             (*player)->act_kills += 1;
             break;
         }
