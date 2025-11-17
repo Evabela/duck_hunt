@@ -7,6 +7,7 @@
 
 SRC =	my_putchar.c \
 	my_strcat.c \
+	my_revstr.c \
 	my_strlen.c
 
 OBJ =	$(SRC:.c=.o)
