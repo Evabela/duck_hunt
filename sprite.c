@@ -61,6 +61,7 @@ void print_sprite(sfRenderWindow *window, sfClock *clock,
     sfSprite_setPosition(demon->sprite, demon->pos);
     while (sfSprite_getPosition(demon->sprite).y > 0){
         sfRenderWindow_clear(window, sfBlack);
+        print_score(window, (*player)->act_kills);
         set_char(&demon);
         sfRenderWindow_drawSprite(window, demon->sprite, NULL);
         update_cursor(window, cursor, clock);
