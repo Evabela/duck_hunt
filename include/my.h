@@ -30,6 +30,9 @@ void my_puterror(char *str);
 void my_putstr(char *str);
 void my_putchar(char c);
 int my_strlen(char const *str);
+int my_intlen(int nb);
+char *my_strcat(char *dest, char const *src);
+char *my_revstr(char *str);
 
 void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite);
 void print_sprite(sfRenderWindow *window, sfClock *clock,
@@ -37,6 +40,7 @@ void print_sprite(sfRenderWindow *window, sfClock *clock,
 void move_rect(sprite_t **sprite_d);
 void general_behaviour(sfRenderWindow *window, sfSprite **sprite);
 void update_cursor(sfRenderWindow *window, sprite_t **cursor, sfClock *clock);
+void print_score(sfRenderWindow *window, int score);
 
 sfRenderWindow *initialize_window(int width, int height);
 sprite_t *initialize_demons(sfRenderWindow *window);
