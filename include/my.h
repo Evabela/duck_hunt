@@ -35,6 +35,8 @@ char *my_strcat(char *dest, char const *src);
 char *my_revstr(char *str);
 
 void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite);
+void close_window(sfRenderWindow *window);
+
 void print_sprite(sfRenderWindow *window, sfClock *clock,
     player_t **player, sprite_t **cursor);
 void move_rect(sprite_t **sprite_d);

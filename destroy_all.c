@@ -21,5 +21,9 @@ void finish_programm(sfRenderWindow *window, player_t **player,
 {
     sfRenderWindow_destroy(window);
     destroy_sprite(cursor);
+    my_putstr("YOU LOST, THE HUMANITY IS DOOMED BECAUSE OF YOU !!!\n");
+    my_putstr("But, at least, you killed ");
+    my_put_nbr((*player)->act_kills);
+    my_putstr(" demons.\n");
     free(*player);
 }

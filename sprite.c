@@ -15,6 +15,7 @@ static void verif_lifes(sfRenderWindow *window, int nb_life)
     sfSprite *heart = sfSprite_create();
 
     sfSprite_setTexture(heart, pixels, sfTrue);
+    sfSprite_setPosition(heart, (sfVector2f) {0, 20});
     sfSprite_setScale(heart, (sfVector2f) {2, 2});
     for (int i = 0; i < nb_life; i++){
         sfSprite_move(heart, (sfVector2f) {i + 40, 0});
@@ -90,4 +91,7 @@ void print_sprite(sfRenderWindow *window, sfClock *clock,
         (*player)->lifes -= 1;
     }
     destroy_sprite(&demon);
+    if ((*player)->lifes <= 0){
+        close_window(window);
+    }
 }
