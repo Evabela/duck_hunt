@@ -1,0 +1,28 @@
+/*
+** EPITECH PROJECT, 2025
+** destroy_all.c
+** File description:
+** Destroy all files and finish the programm properly
+*/
+
+#include "include/my.h"
+#include <stdlib.h>
+
+void destroy_sprite(sprite_t **sprite)
+{
+    sfSprite_destroy((*sprite)->sprite);
+    sfTexture_destroy((*sprite)->texture);
+    free(*sprite);
+    *sprite = NULL;
+}
+
+void finish_programm(sfRenderWindow *window, player_t **player,
+    sprite_t **cursor)
+{
+    sfRenderWindow_destroy(window);
+    destroy_sprite(cursor);
+    my_putstr("Player score : ");
+    my_put_nbr((*player)->act_kills);
+    my_putchar('\n');
+    free(*player);
+}
