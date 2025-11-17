@@ -7,7 +7,8 @@
 
 #include "include/my.h"
 
-sfSprite *manage_mouse_clicks(sfRenderWindow *window, sfMouseButtonEvent *event, sfSprite *sprite)
+sfSprite *manage_mouse_clicks(sfRenderWindow *window,
+    sfMouseButtonEvent *event, sfSprite *sprite)
 {
     int x_sp = sfSprite_getPosition(sprite).x;
     int y_sp = sfSprite_getPosition(sprite).y;
@@ -26,7 +27,8 @@ sfSprite *manage_mouse_clicks(sfRenderWindow *window, sfMouseButtonEvent *event,
 void resize_window(sfRenderWindow *window, sfEvent event)
 {
     float normal_ratio = (float) 800 / (float) 600;
-    float current_ratio = (float) sfRenderWindow_getSize(window).x / (float) sfRenderWindow_getSize(window).y;
+    float current_ratio = (float) sfRenderWindow_getSize(window).x /
+        (float) sfRenderWindow_getSize(window).y;
     sfView *view = sfView_create();
     sfFloatRect viewport = {0, 0, 1, 1};
 

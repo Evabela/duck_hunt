@@ -29,7 +29,8 @@ static void set_char(sprite_t **character)
     sfSprite_setTextureRect((*character)->sprite, (*character)->rect);
 }
 
-static void move_and_anim_sprite(sfRenderWindow *window, sprite_t **character, sfClock *clock)
+static void move_and_anim_sprite(sfRenderWindow *window,
+    sprite_t **character, sfClock *clock)
 {
     float seconds = 0;
     sfTime my_time;
@@ -38,16 +39,20 @@ static void move_and_anim_sprite(sfRenderWindow *window, sprite_t **character, s
     seconds = my_time.microseconds / 1000000.0;
     if (seconds > 0.07){
         move_rect(character);
-        move_sprite((*character)->sprite, rand() % 5 - rand() % 10, rand() % 10 + 5);
+        move_sprite((*character)->sprite,
+            rand() % 5 - rand() % 10, rand() % 10 + 5);
         sfClock_restart(clock);
     }
     if (sfSprite_getPosition((*character)->sprite).x < 0)
-        sfSprite_setPosition((*character)->sprite, (sfVector2f) {0, sfSprite_getPosition((*character)->sprite).y});
+        sfSprite_setPosition((*character)->sprite,
+            (sfVector2f) {0, sfSprite_getPosition((*character)->sprite).y});
     if (sfSprite_getPosition((*character)->sprite).x > 720)
-        sfSprite_setPosition((*character)->sprite, (sfVector2f) {720, sfSprite_getPosition((*character)->sprite).y});
+        sfSprite_setPosition((*character)->sprite,
+            (sfVector2f) {720, sfSprite_getPosition((*character)->sprite).y});
 }
 
-void print_sprite(sfRenderWindow *window, sfClock *clock, player_t **player, sprite_t **cursor)
+void print_sprite(sfRenderWindow *window, sfClock *clock,
+    player_t **player, sprite_t **cursor)
 {
     sfEvent event;
     sprite_t *demon = malloc(sizeof(sprite_t));
