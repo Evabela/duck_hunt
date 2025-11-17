@@ -51,6 +51,7 @@ int play_game(int width, int height)
     srand(time(NULL));
     player = new_game_init_player();
     player->max_kills = 0;
+    print_score(window, 0);
     cursor = initialize_cursor();
     while (sfRenderWindow_isOpen(window)){
         sfRenderWindow_clear(window, sfBlack);
