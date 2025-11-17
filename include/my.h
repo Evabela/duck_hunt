@@ -32,14 +32,19 @@ void my_putchar(char c);
 int my_strlen(char const *str);
 
 void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite);
-void print_sprite(sfRenderWindow *window, sfClock *clock, player_t **player, sprite_t **cursor);
+void print_sprite(sfRenderWindow *window, sfClock *clock,
+    player_t **player, sprite_t **cursor);
 void move_rect(sprite_t **sprite_d);
 void general_behaviour(sfRenderWindow *window, sfSprite **sprite);
 void update_cursor(sfRenderWindow *window, sprite_t **cursor, sfClock *clock);
 
+sfRenderWindow *initialize_window(int width, int height);
 sprite_t *initialize_demons(sfRenderWindow *window);
 sprite_t *initialize_cursor(void);
-void destroy_sprite(sprite_t **sprite);
 player_t *new_game_init_player(void);
+
+void destroy_sprite(sprite_t **sprite);
+void finish_programm(sfRenderWindow *window, player_t **player,
+    sprite_t **cursor);
 
 #endif /* MY_ */
