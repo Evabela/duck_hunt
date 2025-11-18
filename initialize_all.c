@@ -24,7 +24,7 @@ sprite_t *initialize_demons(sfRenderWindow *window)
     return demon;
 }
 
-sprite_t *initialize_cursor(void)
+static sprite_t *initialize_cursor(void)
 {
     sprite_t *cursor = malloc(sizeof(sprite_t));
 
@@ -58,4 +58,33 @@ sfRenderWindow *initialize_window(int width, int height)
     sfRenderWindow_setFramerateLimit(window, 120);
     sfRenderWindow_setMouseCursorVisible(window, sfFalse);
     return window;
+}
+
+static sprite_t *backround_init(char *name, float y_start)
+{
+    sprite_t *back = malloc(sizeof(sprite_t));
+
+    back->pos = (sfVector2f) {-100, y_start};
+    back->texture = sfTexture_createFromFile(name, NULL);
+    back->sprite = sfSprite_create();
+    sfSprite_setTexture(back->sprite, back->texture, sfFalse);
+    return back;
+}
+
+world_t *init_world(sfRenderWindow *window)
+{
+    world_t *world = malloc(sizeof(world_t));
+    sfClock *clock = sfClock_create();
+    sprite_t *cursor = initialize_cursor();
+    sprite_t *back = backround_init("Assets/back_moutain.png", 0);
+    sprite_t *bottom = backround_init("Assets/back_waves.png", 0);
+    sprite_t *top = backround_init("Assets/back_clouds.png", 0);
+
+    world->window = window;
+    world->clock = clock;
+    world->cursor = cursor;
+    world->backround = back;
+    world->top = top;
+    world->bottom = bottom;
+    return world;
 }
