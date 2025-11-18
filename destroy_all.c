@@ -16,11 +16,20 @@ void destroy_sprite(sprite_t **sprite)
     *sprite = NULL;
 }
 
-void finish_programm(sfRenderWindow *window, player_t **player,
-    sprite_t **cursor)
+void destroy_world(world_t *world)
 {
-    sfRenderWindow_destroy(window);
-    destroy_sprite(cursor);
+    sfRenderWindow_destroy(world->window);
+    destroy_sprite(&(world->cursor));
+    destroy_sprite(&(world->backround));
+    destroy_sprite(&(world->top));
+    destroy_sprite(&(world->bottom));
+    sfClock_destroy(world->clock);
+    free(world);
+}
+
+void finish_programm(world_t *world, player_t **player)
+{
+    destroy_world(world);
     my_putstr("YOU LOST, THE HUMANITY IS DOOMED BECAUSE OF YOU !!!\n");
     if ((*player)->act_kills > 0){
         my_putstr("But, at least, you killed ");
