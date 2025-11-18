@@ -36,7 +36,7 @@ void print_score(sfRenderWindow *window, int score)
     sfText_setFont(text, font);
     sfText_setString(text, str);
     sfText_setCharacterSize(text, 50);
-    sfText_setPosition(text, (sfVector2f) {400, 0});
+    sfText_setPosition(text, (sfVector2f) {400, 600 - 50 - 25});
     sfRenderWindow_drawText(window, text, NULL);
     sfText_destroy(text);
     sfFont_destroy(font);
