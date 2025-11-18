@@ -91,7 +91,4 @@ void print_sprite(sfRenderWindow *window, sfClock *clock,
         (*player)->lifes -= 1;
     }
     destroy_sprite(&demon);
-    if ((*player)->lifes <= 0){
-        close_window(window);
-    }
 }
