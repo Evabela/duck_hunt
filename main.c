@@ -11,22 +11,22 @@
 #include <unistd.h>
 #include <time.h>
 
-void update_cursor(sfRenderWindow *window, sprite_t **cursor, sfClock *clock)
+void update_cursor(world_t *world)
 {
-    sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(window);
-    sfVector2f pos_cursor = sfRenderWindow_mapPixelToCoords(window,
+    sfVector2i mouse_pos = sfMouse_getPositionRenderWindow(world->window);
+    sfVector2f pos_cursor = sfRenderWindow_mapPixelToCoords(world->window,
         mouse_pos, NULL);
     sfTime my_time;
     float seconds = 0;
 
-    sfSprite_setTexture((*cursor)->sprite, (*cursor)->texture, sfTrue);
-    sfSprite_setTextureRect((*cursor)->sprite, (*cursor)->rect);
-    sfSprite_setPosition((*cursor)->sprite, pos_cursor);
-    sfRenderWindow_drawSprite(window, (*cursor)->sprite, NULL);
-    my_time = sfClock_getElapsedTime(clock);
+    sfSprite_setTexture(world->cursor->sprite, world->cursor->texture, sfTrue);
+    sfSprite_setTextureRect(world->cursor->sprite, world->cursor->rect);
+    sfSprite_setPosition(world->cursor->sprite, pos_cursor);
+    sfRenderWindow_drawSprite(world->window, world->cursor->sprite, NULL);
+    my_time = sfClock_getElapsedTime(world->clock);
     seconds = my_time.microseconds / 1000000.0;
     if (seconds > 0.07){
-        move_rect(cursor);
+        move_rect(&(world->cursor));
     }
 }
 
@@ -43,24 +43,20 @@ void general_behaviour(sfRenderWindow *window, sfSprite **sprite)
 int play_game(int width, int height)
 {
     sfRenderWindow *window = initialize_window(width, height);
-    sfClock *clock;
     player_t *player = malloc(sizeof(player_t));
-    sprite_t *cursor = malloc(sizeof(sprite_t));
+    world_t *world = init_world(window);
 
-    clock = sfClock_create();
     srand(time(NULL));
     player = new_game_init_player();
     player->max_kills = 0;
     print_score(window, 0);
-    cursor = initialize_cursor();
     while (sfRenderWindow_isOpen(window)){
         sfRenderWindow_clear(window, sfBlack);
-        print_sprite(window, clock, &player, &cursor);
-        if (player->act_kills > player->max_kills)
-            player->max_kills = player->act_kills;
+        sfRenderWindow_drawSprite(window, world->backround->sprite, NULL);
+        print_sprite(world, &player);
         general_behaviour(window, NULL);
     }
-    finish_programm(window, &player, &cursor);
+    finish_programm(world, &player);
     return 0;
 }
 
