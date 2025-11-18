@@ -25,6 +25,15 @@ typedef struct player_s {
     int act_kills;
 } player_t;
 
+typedef struct world_s {
+    sfRenderWindow *window;
+    sfClock *clock;
+    sprite_t *cursor;
+    sprite_t *backround;
+    sprite_t *top;
+    sprite_t *bottom;
+} world_t;
+
 int my_put_nbr(int nb);
 void my_puterror(char *str);
 void my_putstr(char *str);
@@ -37,20 +46,18 @@ char *my_revstr(char *str);
 void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite);
 void close_window(sfRenderWindow *window);
 
-void print_sprite(sfRenderWindow *window, sfClock *clock,
-    player_t **player, sprite_t **cursor);
+void print_sprite(world_t *world, player_t **player);
 void move_rect(sprite_t **sprite_d);
 void general_behaviour(sfRenderWindow *window, sfSprite **sprite);
-void update_cursor(sfRenderWindow *window, sprite_t **cursor, sfClock *clock);
+void update_cursor(world_t *world);
 void print_score(sfRenderWindow *window, int score);
 
 sfRenderWindow *initialize_window(int width, int height);
 sprite_t *initialize_demons(sfRenderWindow *window);
-sprite_t *initialize_cursor(void);
 player_t *new_game_init_player(void);
+world_t *init_world(sfRenderWindow *window);
 
 void destroy_sprite(sprite_t **sprite);
-void finish_programm(sfRenderWindow *window, player_t **player,
-    sprite_t **cursor);
+void finish_programm(world_t *world, player_t **player);
 
 #endif /* MY_ */
