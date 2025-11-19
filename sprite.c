@@ -70,7 +70,7 @@ void print_sprite(world_t *world, player_t **player)
     sprite_t *demon = malloc(sizeof(sprite_t));
     float seconds = 0;
 
-    demon = initialize_demons(world->window);
+    demon = initialize_demons();
     sfSprite_setPosition(demon->sprite, demon->pos);
     while (sfSprite_getPosition(demon->sprite).y > 0){
         sfRenderWindow_clear(world->window, sfBlack);

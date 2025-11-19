@@ -53,7 +53,7 @@ void update_cursor(world_t *world);
 void print_score(sfRenderWindow *window, int score);
 
 sfRenderWindow *initialize_window(int width, int height);
-sprite_t *initialize_demons(sfRenderWindow *window);
+sprite_t *initialize_demons(void);
 player_t *new_game_init_player(void);
 world_t *init_world(sfRenderWindow *window);
 

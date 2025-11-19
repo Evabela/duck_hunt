@@ -9,7 +9,7 @@
 #include <stdlib.h>
 #include <time.h>
 
-sprite_t *initialize_demons(sfRenderWindow *window)
+sprite_t *initialize_demons(void)
 {
     sprite_t *demon = malloc(sizeof(sprite_t));
 
