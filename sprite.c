@@ -8,6 +8,7 @@
 #include "include/my.h"
 #include <stdlib.h>
 #include <time.h>
+#include <SFML/Audio.h>
 
 static void verif_lifes(sfRenderWindow *window, int nb_life)
 {
@@ -69,9 +70,16 @@ void print_sprite(world_t *world, player_t **player)
     sfEvent event;
     sprite_t *demon = malloc(sizeof(sprite_t));
     float seconds = 0;
+    sfSoundBuffer *buff_life = sfSoundBuffer_createFromFile("Music_and_sounds/lose_heart.mp3");
+    sfSoundBuffer *buff_exp = sfSoundBuffer_createFromFile("Music_and_sounds/explosion1.mp3");
+    sfSound *life = sfSound_create();
+    sfSound *explosion = sfSound_create();
 
     demon = initialize_demons();
     sfSprite_setPosition(demon->sprite, demon->pos);
+    sfSound_setBuffer(life, buff_life);
+    sfSound_setVolume(explosion, 80);
+    sfSound_setBuffer(explosion, buff_exp);
     while (sfSprite_getPosition(demon->sprite).y > 0){
         sfRenderWindow_clear(world->window, sfBlack);
         sfRenderWindow_drawSprite(world->window, world->backround->sprite, NULL);
@@ -85,12 +93,15 @@ void print_sprite(world_t *world, player_t **player)
         print_score(world->window, (*player)->act_kills);
         general_behaviour(world->window, &demon->sprite);
         if (demon->sprite == NULL){
+            sfSound_play(explosion);
             (*player)->act_kills += 1;
             break;
         }
     }
-    if (demon->sprite != NULL)
+    if (demon->sprite != NULL){
         (*player)->lifes -= 1;
+        sfSound_play(life);
+    }
     destroy_sprite(&demon);
     if ((*player)->lifes <= 0)
         close_window(world->window);

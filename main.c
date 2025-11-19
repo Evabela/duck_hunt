@@ -53,6 +53,7 @@ int play_game(int width, int height)
     player->max_kills = 0;
     print_score(window, 0);
     sfMusic_setLoop(music, sfTrue);
+    sfMusic_setVolume(music, 30);
     sfMusic_play(music);
     while (sfRenderWindow_isOpen(window)){
         sfRenderWindow_clear(window, sfBlack);
