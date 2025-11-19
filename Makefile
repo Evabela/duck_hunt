@@ -14,13 +14,15 @@ SRC =	main.c \
 
 OBJ = 	$(SRC:.c=.o)
 
+CSFML =	-l csfml-graphics -l csfml-system -l csfml-audio
+
 NAME = 	my_hunter
 
 all:	$(NAME)
 
 $(NAME):	$(OBJ)
 	cd lib/ && $(MAKE)
-	epiclang -o $(NAME) $(OBJ) -Llib -lmy -l csfml-graphics -l csfml-system
+	epiclang -o $(NAME) $(OBJ) -Llib -lmy $(CSFML)
 
 clean:
 	rm -f $(OBJ)
@@ -28,7 +30,7 @@ clean:
 
 debug:	$(OBJ)
 	cd lib/ && $(MAKE)
-	epiclang -o $(NAME) $(OBJ) -d -Llib -lmy -l csfml-graphics -l csfml-system
+	epiclang -o $(NAME) $(OBJ) -d -Llib -lmy $(CSFML)
 	gdb $(NAME)
 
 fclean:	clean
