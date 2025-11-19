@@ -37,26 +37,38 @@ void general_behaviour(sfRenderWindow *window, sfSprite **sprite)
     if (sfRenderWindow_pollEvent(window, &event)){
         analyse_events(window, event, sprite);
     }
-    sfRenderWindow_display(window);
+}
+
+static void pass_to_sprite(void *my_wrld)
+{
+    world_t *world = (world_t *) my_wrld;
+    print_sprite(world);
 }
 
 int play_game(int width, int height)
 {
     sfRenderWindow *window = initialize_window(width, height);
-    player_t *player = malloc(sizeof(player_t));
     world_t *world = init_world(window);
+    sfThread *create_demon = sfThread_create(pass_to_sprite, world);
+    float seconds = 0;
+    sfTime my_time;
+    sfClock *general_clock = sfClock_create();
 
     srand(time(NULL));
-    player = new_game_init_player();
-    player->max_kills = 0;
+    world->player->max_kills = 0;
     print_score(window, 0);
     while (sfRenderWindow_isOpen(window)){
         sfRenderWindow_clear(window, sfBlack);
         sfRenderWindow_drawSprite(window, world->backround->sprite, NULL);
-        print_sprite(world, &player);
+        my_time = sfClock_getElapsedTime(general_clock);
+        seconds = my_time.microseconds / 1000000.0;
+        if (seconds > 2)
+            sfThread_launch(create_demon);
         general_behaviour(window, NULL);
+        sfRenderWindow_display(window);
     }
-    finish_programm(world, &player);
+    finish_programm(world);
+    sfThread_destroy(create_demon);
     return 0;
 }
 

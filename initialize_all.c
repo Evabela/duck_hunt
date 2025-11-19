@@ -39,7 +39,7 @@ static sprite_t *initialize_cursor(void)
     return cursor;
 }
 
-player_t *new_game_init_player(void)
+static player_t *new_game_init_player(void)
 {
     player_t *player = malloc(sizeof(player_t));
 
@@ -86,5 +86,6 @@ world_t *init_world(sfRenderWindow *window)
     world->backround = back;
     world->top = top;
     world->bottom = bottom;
+    world->player = new_game_init_player();
     return world;
 }

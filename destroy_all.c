@@ -27,16 +27,16 @@ void destroy_world(world_t *world)
     free(world);
 }
 
-void finish_programm(world_t *world, player_t **player)
+void finish_programm(world_t *world)
 {
     destroy_world(world);
     my_putstr("YOU LOST, THE HUMANITY IS DOOMED BECAUSE OF YOU !!!\n");
-    if ((*player)->act_kills > 0){
+    if (world->player->act_kills > 0){
         my_putstr("But, at least, you killed ");
-        my_put_nbr((*player)->act_kills);
+        my_put_nbr(world->player->act_kills);
         my_putstr(" demons.\n");
     } else {
         my_putstr("You didn't achieve to kill any demon...\n");
     }
-    free(*player);
+    free(world->player);
 }

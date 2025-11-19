@@ -32,6 +32,7 @@ typedef struct world_s {
     sprite_t *backround;
     sprite_t *top;
     sprite_t *bottom;
+    player_t *player;
 } world_t;
 
 int my_put_nbr(int nb);
@@ -46,7 +47,7 @@ char *my_revstr(char *str);
 void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite);
 void close_window(sfRenderWindow *window);
 
-void print_sprite(world_t *world, player_t **player);
+void print_sprite(world_t *world);
 void move_rect(sprite_t **sprite_d);
 void general_behaviour(sfRenderWindow *window, sfSprite **sprite);
 void update_cursor(world_t *world);
@@ -54,10 +55,9 @@ void print_score(sfRenderWindow *window, int score);
 
 sfRenderWindow *initialize_window(int width, int height);
 sprite_t *initialize_demons(sfRenderWindow *window);
-player_t *new_game_init_player(void);
 world_t *init_world(sfRenderWindow *window);
 
 void destroy_sprite(sprite_t **sprite);
-void finish_programm(world_t *world, player_t **player);
+void finish_programm(world_t *world);
 
 #endif /* MY_ */
