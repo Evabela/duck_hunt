@@ -43,17 +43,17 @@ int my_intlen(int nb);
 char *my_strcat(char *dest, char const *src);
 char *my_revstr(char *str);
 
-void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite);
+void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite, int nb_sprites);
 void close_window(sfRenderWindow *window);
 
-void print_sprite(world_t *world, player_t **player);
+void print_sprite(world_t *world, player_t **player, int nb_sprites);
 void move_rect(sprite_t **sprite_d);
-void general_behaviour(sfRenderWindow *window, sfSprite **sprite);
+void general_behaviour(sfRenderWindow *window, sfSprite **sprite, int nb_sprites);
 void update_cursor(world_t *world);
 void print_score(sfRenderWindow *window, int score);
 
 sfRenderWindow *initialize_window(int width, int height);
-sprite_t *initialize_demons(sfRenderWindow *window);
+sprite_t *initialize_demons(void);
 player_t *new_game_init_player(void);
 world_t *init_world(sfRenderWindow *window);
 

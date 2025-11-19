@@ -9,6 +9,18 @@
 #include <stdlib.h>
 #include <time.h>
 
+sprite_t **create_tab_sprites(int nb_sprites)
+{
+    sprite_t **tab = malloc(sizeof(sprite_t *));
+
+    for (int i = 0; i < nb_sprites; i++)
+    {
+        tab[i] = malloc(sizeof(sprite_t));
+        tab[i] = initialize_demons();
+    }
+    return tab;
+}
+
 static void verif_lifes(sfRenderWindow *window, int nb_life)
 {
     sfTexture *pixels = sfTexture_createFromFile("Assets/heart.png", NULL);
@@ -64,32 +76,41 @@ static void move_and_anim_sprite(world_t *world, sprite_t **character)
             (sfVector2f) {720, sfSprite_getPosition((*character)->sprite).y});
 }
 
-void print_sprite(world_t *world, player_t **player)
+static int verif_sprites(sprite_t **sprite, int nb_sp)
+{
+    for (int i = 0; i < nb_sp; i++){
+        if (sfSprite_getPosition(sprite[i]).y > 0)
+            return 1;
+    }
+    return 0;
+}
+
+void print_sprite(world_t *world, player_t **player, int nb_sprites)
 {
     sfEvent event;
-    sprite_t *demon = malloc(sizeof(sprite_t));
+    sprite_t **demon = create_tab_sprites(nb_sprites);
     float seconds = 0;
 
-    demon = initialize_demons(world->window);
-    sfSprite_setPosition(demon->sprite, demon->pos);
-    while (sfSprite_getPosition(demon->sprite).y > 0){
+    for (int i = 0; i < nb_sprites; i++)
+        sfSprite_setPosition(demon[i]->sprite, demon[i]->pos);
+    while (verif_sprites(demon, nb_sprites) == 1){
         sfRenderWindow_clear(world->window, sfBlack);
         sfRenderWindow_drawSprite(world->window, world->backround->sprite, NULL);
-        set_char(&demon);
-        sfRenderWindow_drawSprite(world->window, demon->sprite, NULL);
-        update_cursor(world);
-        move_and_anim_sprite(world, &demon);
+        for (int i = 0; i < nb_sprites; i++){
+            if (demon[i] != NULL){
+                set_char(&demon[i]);
+                sfRenderWindow_drawSprite(world->window, demon[i]->sprite, NULL);
+                move_and_anim_sprite(world, &demon);
+            }
+            update_cursor(world);
+        }
         sfRenderWindow_drawSprite(world->window, world->top->sprite, NULL);
         sfRenderWindow_drawSprite(world->window, world->bottom->sprite, NULL);
         verif_lifes(world->window, (*player)->lifes);
         print_score(world->window, (*player)->act_kills);
-        general_behaviour(world->window, &demon->sprite);
-        if (demon->sprite == NULL){
-            (*player)->act_kills += 1;
-            break;
-        }
+        general_behaviour(world->window, demon, nb_sprites);
     }
-    if (demon->sprite != NULL)
+    if (demon[0]->sprite != NULL)
         (*player)->lifes -= 1;
     destroy_sprite(&demon);
     if ((*player)->lifes <= 0)

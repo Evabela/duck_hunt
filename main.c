@@ -30,12 +30,12 @@ void update_cursor(world_t *world)
     }
 }
 
-void general_behaviour(sfRenderWindow *window, sfSprite **sprite)
+void general_behaviour(sfRenderWindow *window, sfSprite **sprite, int nb_sprites)
 {
     sfEvent event;
 
     if (sfRenderWindow_pollEvent(window, &event)){
-        analyse_events(window, event, sprite);
+        analyse_events(window, event, sprite, nb_sprites);
     }
     sfRenderWindow_display(window);
 }
@@ -53,8 +53,8 @@ int play_game(int width, int height)
     while (sfRenderWindow_isOpen(window)){
         sfRenderWindow_clear(window, sfBlack);
         sfRenderWindow_drawSprite(window, world->backround->sprite, NULL);
-        print_sprite(world, &player);
-        general_behaviour(window, NULL);
+        print_sprite(world, &player, 3);
+        general_behaviour(window, NULL, 0);
     }
     finish_programm(world, &player);
     return 0;
