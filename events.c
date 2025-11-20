@@ -18,13 +18,14 @@ void manage_mouse_clicks(world_t *world,
 
     for (int i = 0; i < nb_sprites; i++){
         sp_pos = sfSprite_getPosition(sprite[i]->sprite);
-        curs_pos = sfRenderWindow_mapPixelToCoords(world->window, mouse_pos, NULL);
+        curs_pos = sfRenderWindow_mapPixelToCoords(world->window,
+            mouse_pos, NULL);
         if (curs_pos.x >= sp_pos.x && curs_pos.x <= sp_pos.x + width &&
-        curs_pos.y >= sp_pos.y && curs_pos.y <= sp_pos.y + width){
+            curs_pos.y >= sp_pos.y && curs_pos.y <= sp_pos.y + width){
             sfSound_play(world->audio->killing);
             sfSprite_setPosition(sprite[i]->sprite,
-            (sfVector2f) {rand() % (800 - sprite[i]->rect.width),
-            600 * 2 / 3});
+                (sfVector2f) {rand() % (800 - sprite[i]->rect.width),
+                    600 * 2 / 3});
             world->player->act_kills += 1;
         }
     }
@@ -57,7 +58,8 @@ void close_window(sfRenderWindow *window)
     sfRenderWindow_close(window);
 }
 
-void analyse_events(world_t *world, sfEvent event, sprite_t **sprite, int nb_sprites)
+void analyse_events(world_t *world, sfEvent event,
+    sprite_t **sprite, int nb_sprites)
 {
     if (event.type == sfEvtMouseButtonPressed && sprite != NULL)
         manage_mouse_clicks(world, &event.mouseButton, sprite, nb_sprites);
