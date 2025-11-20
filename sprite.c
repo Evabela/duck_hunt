@@ -71,7 +71,6 @@ void print_sprite(world_t *world, player_t *player, audio_t *audio)
 {
     sfEvent event;
     sprite_t *demon = initialize_demons();
-    float seconds = 0;
 
     sfSprite_setPosition(demon->sprite, demon->pos);
     while (demon->sprite != NULL && sfSprite_getPosition(demon->sprite).y > 0){
