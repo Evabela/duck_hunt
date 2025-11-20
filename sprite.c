@@ -15,8 +15,7 @@ sprite_t **create_tab_sprites(int nb_sprites)
 {
     sprite_t **tab = malloc(sizeof(sprite_t *) * nb_sprites);
 
-    for (int i = 0; i < nb_sprites; i++)
-    {
+    for (int i = 0; i < nb_sprites; i++){
         tab[i] = initialize_demons();
         sfSprite_setPosition(tab[i]->sprite, tab[i]->pos);
     }
@@ -64,12 +63,6 @@ void move_sprite(sfSprite *sprite, int rand_x, int rand_y)
     sfSprite_move(sprite, offset);
 }
 
-static void set_char(sprite_t *character)
-{
-    sfSprite_setTexture(character->sprite, character->texture, sfTrue);
-    sfSprite_setTextureRect(character->sprite, character->rect);
-}
-
 static void move_and_anim_sprite(world_t *world, sprite_t *character)
 {
     float seconds = 0;
@@ -91,6 +84,28 @@ static void move_and_anim_sprite(world_t *world, sprite_t *character)
             (sfVector2f) {720, sfSprite_getPosition(character->sprite).y});
 }
 
+static void update_demons(world_t *world, sprite_t **demon_tab, int nb_sprites)
+{
+    for (int i = 0; i < nb_sprites; i++){
+        sfSprite_setTexture(demon_tab[i]->sprite, demon_tab[i]->texture,
+            sfTrue);
+        sfSprite_setTextureRect(demon_tab[i]->sprite, demon_tab[i]->rect);
+        sfRenderWindow_drawSprite(world->window,
+            demon_tab[i]->sprite, NULL);
+        update_cursor(world);
+        move_and_anim_sprite(world, demon_tab[i]);
+        verif_sprite(world, demon_tab[i]);
+    }
+}
+
+static void print_foreground(world_t *world)
+{
+    sfRenderWindow_drawSprite(world->window, world->top->sprite, NULL);
+    sfRenderWindow_drawSprite(world->window, world->bottom->sprite, NULL);
+    print_score(world);
+    verif_lifes(world);
+}
+
 void print_sprite(world_t *world)
 {
     sfEvent event;
@@ -101,26 +116,14 @@ void print_sprite(world_t *world)
         sfRenderWindow_clear(world->window, sfBlack);
         sfRenderWindow_drawSprite(world->window,
             world->backround->sprite, NULL);
-        for (int i = 0; i < nb_sprites; i++){
-            set_char(demon_tab[i]);
-            sfRenderWindow_drawSprite(world->window, demon_tab[i]->sprite, NULL);
-            update_cursor(world);
-            move_and_anim_sprite(world, demon_tab[i]);
-            verif_sprite(world, demon_tab[i]);
-        }
+        update_demons(world, demon_tab, nb_sprites);
         general_behaviour(world, demon_tab, nb_sprites);
-        sfRenderWindow_drawSprite(world->window, world->top->sprite, NULL);
-        sfRenderWindow_drawSprite(world->window, world->bottom->sprite, NULL);
-        print_score(world);
-        verif_lifes(world);
+        print_foreground(world);
         sfRenderWindow_display(world->window);
         if (world->player->lifes <= 0){
             close_window(world->window);
             break;
         }
     }
-    for (int i = 0; i < nb_sprites; i++){
-        destroy_sprite(demon_tab[i]);
-    }
-    free(demon_tab);
+    destroy_tab_demons(demon_tab, nb_sprites);
 }
