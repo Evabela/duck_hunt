@@ -24,6 +24,11 @@ void destroy_world(world_t *world)
     destroy_sprite(&(world->top));
     destroy_sprite(&(world->bottom));
     sfClock_destroy(world->clock);
+    sfMusic_destroy(world->music);
+    sfSoundBuffer_destroy(sfSound_getBuffer(world->killing));
+    sfSoundBuffer_destroy(sfSound_getBuffer(world->lose_life));
+    sfSound_destroy(world->killing);
+    sfSound_destroy(world->lose_life);
     free(world);
 }
 
