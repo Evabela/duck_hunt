@@ -18,6 +18,7 @@ typedef struct sprite_s {
     sfIntRect rect;
     int pos_max;
     sfTexture *texture;
+    sfClock *clock;
 } sprite_t;
 
 typedef struct player_s {
@@ -37,7 +38,6 @@ typedef struct audio_s {
 
 typedef struct world_s {
     sfRenderWindow *window;
-    sfClock *clock;
     sprite_t *cursor;
     sprite_t *backround;
     sprite_t *top;
@@ -53,12 +53,12 @@ int my_intlen(int nb);
 char *my_strcat(char *dest, char const *src);
 char *my_revstr(char *str);
 
-void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite);
+void analyse_events(sfRenderWindow *window, sfEvent event, sprite_t **sprite, player_t *player, int nb_sprites);
 void close_window(sfRenderWindow *window);
 
 void print_sprite(world_t *world, player_t *player, audio_t *audio);
 void move_rect(sprite_t *sprite_d);
-void general_behaviour(sfRenderWindow *window, sfSprite **sprite);
+void general_behaviour(sfRenderWindow *window, sprite_t **sprite, player_t *player, int nb_sprites);
 void update_cursor(world_t *world);
 void print_score(sfRenderWindow *window, int score);
 

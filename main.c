@@ -24,32 +24,31 @@ void update_cursor(world_t *world)
     sfSprite_setTextureRect(world->cursor->sprite, world->cursor->rect);
     sfSprite_setPosition(world->cursor->sprite, pos_cursor);
     sfRenderWindow_drawSprite(world->window, world->cursor->sprite, NULL);
-    my_time = sfClock_getElapsedTime(world->clock);
+    my_time = sfClock_getElapsedTime(world->cursor->clock);
     seconds = my_time.microseconds / 1000000.0;
     if (seconds > 0.07){
         move_rect(world->cursor);
+        sfClock_restart(world->cursor->clock);
     }
 }
 
-void general_behaviour(sfRenderWindow *window, sfSprite **sprite)
+void general_behaviour(sfRenderWindow *window, sprite_t **sprite, player_t *player, int nb_sprites)
 {
     sfEvent event;
 
     if (sfRenderWindow_pollEvent(window, &event)){
-        analyse_events(window, event, sprite);
+        analyse_events(window, event, sprite, player, nb_sprites);
     }
-    sfRenderWindow_display(window);
 }
 
 int play_game(int width, int height)
 {
     sfRenderWindow *window = initialize_window(width, height);
-    player_t *player = malloc(sizeof(player_t));
+    player_t *player = new_game_init_player();;
     world_t *world = init_world(window);
     audio_t *audio = init_audio();
 
     srand(time(NULL));
-    player = new_game_init_player();
     player->max_kills = 0;
     print_score(window, 0);
     sfMusic_play(audio->music);
@@ -57,7 +56,8 @@ int play_game(int width, int height)
         sfRenderWindow_clear(world->window, sfBlack);
         sfRenderWindow_drawSprite(world->window, world->backround->sprite, NULL);
         print_sprite(world, player, audio);
-        general_behaviour(world->window, NULL);
+        general_behaviour(world->window, NULL, player, 0);
+        sfRenderWindow_display(window);
     }
     sfMusic_stop(audio->music);
     destroy_audio(audio);

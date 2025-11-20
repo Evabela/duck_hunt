@@ -12,6 +12,7 @@
 sprite_t *initialize_demons(void)
 {
     sprite_t *demon = malloc(sizeof(sprite_t));
+    sfClock *clock = sfClock_create();
 
     demon->rect = (sfIntRect) {0, 0, 80, 80};
     demon->texture = sfTexture_createFromFile("Assets/demons_spritesheet.png",
@@ -21,12 +22,14 @@ sprite_t *initialize_demons(void)
     demon->pos.x = rand() %
         (800 - demon->rect.width);
     demon->pos.y = 600 * 2 / 3;
+    demon->clock = clock;
     return demon;
 }
 
 static sprite_t *initialize_cursor(void)
 {
     sprite_t *cursor = malloc(sizeof(sprite_t));
+    sfClock *clock = sfClock_create();
 
     cursor->rect = (sfIntRect) {0, 0, 100, 100};
     cursor->texture = sfTexture_createFromFile("Assets/cursor_spritesheet.png",
@@ -34,6 +37,7 @@ static sprite_t *initialize_cursor(void)
     cursor->pos_max = 900;
     cursor->pos = (sfVector2f) {0, 0};
     cursor->sprite = sfSprite_create();
+    cursor->clock = clock;
     sfSprite_setOrigin(cursor->sprite, (sfVector2f) {50, 50});
     sfSprite_setScale(cursor->sprite, (sfVector2f) {1.5, 1.5});
     return cursor;
@@ -68,6 +72,7 @@ static sprite_t *backround_init(char *name)
     back->texture = sfTexture_createFromFile(name, NULL);
     back->sprite = sfSprite_create();
     sfSprite_setTexture(back->sprite, back->texture, sfFalse);
+    back->clock = NULL;
     return back;
 }
 
@@ -106,14 +111,12 @@ audio_t *init_audio(void)
 world_t *init_world(sfRenderWindow *window)
 {
     world_t *world = malloc(sizeof(world_t));
-    sfClock *clock = sfClock_create();
     sprite_t *cursor = initialize_cursor();
     sprite_t *back = backround_init("Assets/back_moutain.png");
     sprite_t *bottom = backround_init("Assets/back_waves.png");
     sprite_t *top = backround_init("Assets/back_clouds.png");
 
     world->window = window;
-    world->clock = clock;
     world->cursor = cursor;
     world->backround = back;
     world->top = top;

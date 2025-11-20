@@ -12,6 +12,8 @@ void destroy_sprite(sprite_t *sprite)
 {
     sfSprite_destroy(sprite->sprite);
     sfTexture_destroy(sprite->texture);
+    if (sprite->clock != NULL)
+        sfClock_destroy(sprite->clock);
     free(sprite);
 }
 
@@ -32,7 +34,6 @@ void destroy_world(world_t *world)
     destroy_sprite(world->backround);
     destroy_sprite(world->top);
     destroy_sprite(world->bottom);
-    sfClock_destroy(world->clock);
     free(world);
 }
 

@@ -6,22 +6,27 @@
 */
 
 #include "include/my.h"
+#include <stdlib.h>
 
-sfSprite *manage_mouse_clicks(sfRenderWindow *window,
-    sfMouseButtonEvent *event, sfSprite *sprite)
+void manage_mouse_clicks(sfRenderWindow *window,
+    sfMouseButtonEvent *event, sprite_t **sprite, player_t *player, int nb_sprites)
 {
-    int x_sp = sfSprite_getPosition(sprite).x;
-    int y_sp = sfSprite_getPosition(sprite).y;
     sfVector2i mouse_pos = {event->x, event->y};
-    int x_m = sfRenderWindow_mapPixelToCoords(window, mouse_pos, NULL).x;
-    int y_m = sfRenderWindow_mapPixelToCoords(window, mouse_pos, NULL).y;
-    int width = sfSprite_getTextureRect(sprite).width;
+    int width = sfSprite_getTextureRect(sprite[0]->sprite).width;
+    sfVector2f sp_pos = {0, 0};
+    sfVector2f curs_pos = {0, 0};
 
-    if (x_m >= x_sp && x_m <= x_sp + width &&
-        y_m >= y_sp && y_m <= y_sp + width){
-        return NULL;
+    for (int i = 0; i < nb_sprites; i++){
+        sp_pos = sfSprite_getPosition(sprite[i]->sprite);
+        curs_pos = sfRenderWindow_mapPixelToCoords(window, mouse_pos, NULL);
+        if (curs_pos.x >= sp_pos.x && curs_pos.x <= sp_pos.x + width &&
+        curs_pos.y >= sp_pos.y && curs_pos.y <= sp_pos.y + width){
+            sfSprite_setPosition(sprite[i]->sprite,
+            (sfVector2f) {rand() % (800 - sprite[i]->rect.width),
+            600 * 2 / 3});
+            player->act_kills += 1;
+        }
     }
-    return sprite;
 }
 
 void resize_window(sfRenderWindow *window, sfEvent event)
@@ -51,10 +56,10 @@ void close_window(sfRenderWindow *window)
     sfRenderWindow_close(window);
 }
 
-void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite)
+void analyse_events(sfRenderWindow *window, sfEvent event, sprite_t **sprite, player_t *player, int nb_sprites)
 {
     if (event.type == sfEvtMouseButtonPressed && sprite != NULL)
-        *sprite = manage_mouse_clicks(window, &event.mouseButton, *sprite);
+        manage_mouse_clicks(window, &event.mouseButton, sprite, player, nb_sprites);
     if (event.type == sfEvtClosed)
         close_window(window);
     if (event.type == sfEvtResized)
