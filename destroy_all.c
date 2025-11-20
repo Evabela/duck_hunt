@@ -16,6 +16,16 @@ void destroy_sprite(sprite_t **sprite)
     *sprite = NULL;
 }
 
+void destroy_audio(audio_t *audio)
+{
+    sfMusic_destroy(audio->music);
+    sfSound_destroy(audio->killing);
+    sfSound_destroy(audio->lose_life);
+    sfSoundBuffer_destroy(audio->buff_k);
+    sfSoundBuffer_destroy(audio->buff_l);
+    free(audio);
+}
+
 void destroy_world(world_t *world)
 {
     sfRenderWindow_destroy(world->window);
@@ -24,11 +34,6 @@ void destroy_world(world_t *world)
     destroy_sprite(&(world->top));
     destroy_sprite(&(world->bottom));
     sfClock_destroy(world->clock);
-    sfMusic_destroy(world->music);
-    sfSoundBuffer_destroy(sfSound_getBuffer(world->killing));
-    sfSoundBuffer_destroy(sfSound_getBuffer(world->lose_life));
-    sfSound_destroy(world->killing);
-    sfSound_destroy(world->lose_life);
     free(world);
 }
 

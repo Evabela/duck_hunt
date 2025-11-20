@@ -67,7 +67,7 @@ static void move_and_anim_sprite(world_t *world, sprite_t **character)
     sfRenderWindow_drawSprite(world->window, world->bottom->sprite, NULL);
 }
 
-void print_sprite(world_t *world, player_t **player)
+void print_sprite(world_t *world, player_t **player, audio_t *audio)
 {
     sfEvent event;
     sprite_t *demon = malloc(sizeof(sprite_t));
@@ -89,9 +89,9 @@ void print_sprite(world_t *world, player_t **player)
     }
     if (demon->sprite != NULL){
         (*player)->lifes -= 1;
-        sfSound_play(world->lose_life);
+        sfSound_play(audio->lose_life);
     } else {
-        sfSound_play(world->killing);
+        sfSound_play(audio->killing);
         (*player)->act_kills += 1;
     }
     destroy_sprite(&demon);

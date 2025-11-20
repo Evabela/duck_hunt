@@ -46,19 +46,21 @@ int play_game(int width, int height)
     sfRenderWindow *window = initialize_window(width, height);
     player_t *player = malloc(sizeof(player_t));
     world_t *world = init_world(window);
+    audio_t *audio = init_audio();
 
     srand(time(NULL));
     player = new_game_init_player();
     player->max_kills = 0;
     print_score(window, 0);
-    sfMusic_play(world->music);
+    sfMusic_play(audio->music);
     while (sfRenderWindow_isOpen(window)){
         sfRenderWindow_clear(window, sfBlack);
         sfRenderWindow_drawSprite(window, world->backround->sprite, NULL);
-        print_sprite(world, &player);
+        print_sprite(world, &player, audio);
         general_behaviour(window, NULL);
     }
-    sfMusic_stop(world->music);
+    sfMusic_stop(audio->music);
+    destroy_audio(audio);
     finish_programm(world, &player);
     return 0;
 }
