@@ -63,6 +63,8 @@ static void move_and_anim_sprite(world_t *world, sprite_t **character)
     if (sfSprite_getPosition((*character)->sprite).x > 720)
         sfSprite_setPosition((*character)->sprite,
             (sfVector2f) {720, sfSprite_getPosition((*character)->sprite).y});
+    sfRenderWindow_drawSprite(world->window, world->top->sprite, NULL);
+    sfRenderWindow_drawSprite(world->window, world->bottom->sprite, NULL);
 }
 
 void print_sprite(world_t *world, player_t **player)
@@ -70,37 +72,27 @@ void print_sprite(world_t *world, player_t **player)
     sfEvent event;
     sprite_t *demon = malloc(sizeof(sprite_t));
     float seconds = 0;
-    sfSoundBuffer *buff_life = sfSoundBuffer_createFromFile("Music_and_sounds/lose_heart.mp3");
-    sfSoundBuffer *buff_exp = sfSoundBuffer_createFromFile("Music_and_sounds/explosion1.mp3");
-    sfSound *life = sfSound_create();
-    sfSound *explosion = sfSound_create();
 
     demon = initialize_demons();
     sfSprite_setPosition(demon->sprite, demon->pos);
-    sfSound_setBuffer(life, buff_life);
-    sfSound_setVolume(explosion, 80);
-    sfSound_setBuffer(explosion, buff_exp);
-    while (sfSprite_getPosition(demon->sprite).y > 0){
+    while (demon->sprite != NULL && sfSprite_getPosition(demon->sprite).y > 0){
         sfRenderWindow_clear(world->window, sfBlack);
-        sfRenderWindow_drawSprite(world->window, world->backround->sprite, NULL);
+        sfRenderWindow_drawSprite(world->window,
+            world->backround->sprite, NULL);
         set_char(&demon);
         sfRenderWindow_drawSprite(world->window, demon->sprite, NULL);
         update_cursor(world);
         move_and_anim_sprite(world, &demon);
-        sfRenderWindow_drawSprite(world->window, world->top->sprite, NULL);
-        sfRenderWindow_drawSprite(world->window, world->bottom->sprite, NULL);
         verif_lifes(world->window, (*player)->lifes);
         print_score(world->window, (*player)->act_kills);
         general_behaviour(world->window, &demon->sprite);
-        if (demon->sprite == NULL){
-            sfSound_play(explosion);
-            (*player)->act_kills += 1;
-            break;
-        }
     }
     if (demon->sprite != NULL){
         (*player)->lifes -= 1;
-        sfSound_play(life);
+        sfSound_play(world->lose_life);
+    } else {
+        sfSound_play(world->killing);
+        (*player)->act_kills += 1;
     }
     destroy_sprite(&demon);
     if ((*player)->lifes <= 0)

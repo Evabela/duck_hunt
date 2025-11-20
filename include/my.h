@@ -6,6 +6,7 @@
 */
 
 #include <SFML/Graphics.h>
+#include <SFML/Audio.h>
 #include <SFML/Window/Event.h>
 
 #ifndef MY_
@@ -32,6 +33,9 @@ typedef struct world_s {
     sprite_t *backround;
     sprite_t *top;
     sprite_t *bottom;
+    sfMusic *music;
+    sfSound *killing;
+    sfSound *lose_life;
 } world_t;
 
 int my_put_nbr(int nb);

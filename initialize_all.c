@@ -60,15 +60,34 @@ sfRenderWindow *initialize_window(int width, int height)
     return window;
 }
 
-static sprite_t *backround_init(char *name, float y_start)
+static sprite_t *backround_init(char *name)
 {
     sprite_t *back = malloc(sizeof(sprite_t));
 
-    back->pos = (sfVector2f) {-100, y_start};
+    back->pos = (sfVector2f) {-100, 0};
     back->texture = sfTexture_createFromFile(name, NULL);
     back->sprite = sfSprite_create();
     sfSprite_setTexture(back->sprite, back->texture, sfFalse);
     return back;
+}
+
+static sfSound *create_sound(char *filename, float volume)
+{
+    sfSoundBuffer *buff = sfSoundBuffer_createFromFile(filename);
+    sfSound *sound = sfSound_create();
+
+    sfSound_setBuffer(sound, buff);
+    sfSound_setVolume(sound, volume);
+    return sound;
+}
+
+static sfMusic *init_music(char *filename, float volume)
+{
+    sfMusic *music = sfMusic_createFromFile(filename);
+
+    sfMusic_setLoop(music, sfTrue);
+    sfMusic_setVolume(music, volume);
+    return music;
 }
 
 world_t *init_world(sfRenderWindow *window)
@@ -76,9 +95,12 @@ world_t *init_world(sfRenderWindow *window)
     world_t *world = malloc(sizeof(world_t));
     sfClock *clock = sfClock_create();
     sprite_t *cursor = initialize_cursor();
-    sprite_t *back = backround_init("Assets/back_moutain.png", 0);
-    sprite_t *bottom = backround_init("Assets/back_waves.png", 0);
-    sprite_t *top = backround_init("Assets/back_clouds.png", 0);
+    sprite_t *back = backround_init("Assets/back_moutain.png");
+    sprite_t *bottom = backround_init("Assets/back_waves.png");
+    sprite_t *top = backround_init("Assets/back_clouds.png");
+    sfSound *lifes = create_sound("Audio/lose_heart.mp3", 100);
+    sfSound *killing = create_sound("Audio/explosion1.mp3", 80);
+    sfMusic *music = init_music("Audio/celestial_m1.mp3", 40);
 
     world->window = window;
     world->clock = clock;
@@ -86,5 +108,8 @@ world_t *init_world(sfRenderWindow *window)
     world->backround = back;
     world->top = top;
     world->bottom = bottom;
+    world->killing = killing;
+    world->lose_life = lifes;
+    world->music = music;
     return world;
 }
