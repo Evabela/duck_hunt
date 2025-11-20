@@ -53,7 +53,7 @@ void close_window(sfRenderWindow *window)
 
 void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite)
 {
-    if (event.type == sfEvtMouseButtonPressed && *sprite != NULL)
+    if (event.type == sfEvtMouseButtonPressed && sprite != NULL)
         *sprite = manage_mouse_clicks(window, &event.mouseButton, *sprite);
     if (event.type == sfEvtClosed)
         close_window(window);

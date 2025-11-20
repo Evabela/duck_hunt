@@ -27,7 +27,7 @@ void update_cursor(world_t *world)
     my_time = sfClock_getElapsedTime(world->clock);
     seconds = my_time.microseconds / 1000000.0;
     if (seconds > 0.07){
-        move_rect(&(world->cursor));
+        move_rect(world->cursor);
     }
 }
 
@@ -56,12 +56,12 @@ int play_game(int width, int height)
     while (sfRenderWindow_isOpen(window)){
         sfRenderWindow_clear(window, sfBlack);
         sfRenderWindow_drawSprite(window, world->backround->sprite, NULL);
-        print_sprite(world, &player, audio);
+        print_sprite(world, player, audio);
         general_behaviour(window, NULL);
     }
     sfMusic_stop(audio->music);
     destroy_audio(audio);
-    finish_programm(world, &player);
+    finish_programm(world, player);
     return 0;
 }
 

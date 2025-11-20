@@ -56,8 +56,8 @@ char *my_revstr(char *str);
 void analyse_events(sfRenderWindow *window, sfEvent event, sfSprite **sprite);
 void close_window(sfRenderWindow *window);
 
-void print_sprite(world_t *world, player_t **player, audio_t *audio);
-void move_rect(sprite_t **sprite_d);
+void print_sprite(world_t *world, player_t *player, audio_t *audio);
+void move_rect(sprite_t *sprite_d);
 void general_behaviour(sfRenderWindow *window, sfSprite **sprite);
 void update_cursor(world_t *world);
 void print_score(sfRenderWindow *window, int score);
@@ -68,8 +68,8 @@ player_t *new_game_init_player(void);
 world_t *init_world(sfRenderWindow *window);
 audio_t *init_audio(void);
 
-void destroy_sprite(sprite_t **sprite);
-void finish_programm(world_t *world, player_t **player);
+void destroy_sprite(sprite_t *sprite);
+void finish_programm(world_t *world, player_t *player);
 void destroy_audio(audio_t *audio);
 
 #endif /* MY_ */

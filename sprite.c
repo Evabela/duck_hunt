@@ -24,11 +24,11 @@ static void verif_lifes(sfRenderWindow *window, int nb_life)
     }
 }
 
-void move_rect(sprite_t **sprite_d)
+void move_rect(sprite_t *sprite_d)
 {
-    (*sprite_d)->rect.left += (*sprite_d)->rect.width;
-    if ((*sprite_d)->rect.left >= (*sprite_d)->pos_max)
-        (*sprite_d)->rect.left = 0;
+    sprite_d->rect.left += sprite_d->rect.width;
+    if (sprite_d->rect.left >= sprite_d->pos_max)
+        sprite_d->rect.left = 0;
 }
 
 void move_sprite(sfSprite *sprite, int rand_x, int rand_y)
@@ -38,13 +38,13 @@ void move_sprite(sfSprite *sprite, int rand_x, int rand_y)
     sfSprite_move(sprite, offset);
 }
 
-static void set_char(sprite_t **character)
+static void set_char(sprite_t *character)
 {
-    sfSprite_setTexture((*character)->sprite, (*character)->texture, sfTrue);
-    sfSprite_setTextureRect((*character)->sprite, (*character)->rect);
+    sfSprite_setTexture(character->sprite, character->texture, sfTrue);
+    sfSprite_setTextureRect(character->sprite, character->rect);
 }
 
-static void move_and_anim_sprite(world_t *world, sprite_t **character)
+static void move_and_anim_sprite(world_t *world, sprite_t *character)
 {
     float seconds = 0;
     sfTime my_time;
@@ -53,48 +53,47 @@ static void move_and_anim_sprite(world_t *world, sprite_t **character)
     seconds = my_time.microseconds / 1000000.0;
     if (seconds > 0.07){
         move_rect(character);
-        move_sprite((*character)->sprite,
+        move_sprite(character->sprite,
             rand() % 5 - rand() % 10, rand() % 10 + 5);
         sfClock_restart(world->clock);
     }
-    if (sfSprite_getPosition((*character)->sprite).x < 0)
-        sfSprite_setPosition((*character)->sprite,
-            (sfVector2f) {0, sfSprite_getPosition((*character)->sprite).y});
-    if (sfSprite_getPosition((*character)->sprite).x > 720)
-        sfSprite_setPosition((*character)->sprite,
-            (sfVector2f) {720, sfSprite_getPosition((*character)->sprite).y});
+    if (sfSprite_getPosition(character->sprite).x < 0)
+        sfSprite_setPosition(character->sprite,
+            (sfVector2f) {0, sfSprite_getPosition(character->sprite).y});
+    if (sfSprite_getPosition(character->sprite).x > 720)
+        sfSprite_setPosition(character->sprite,
+            (sfVector2f) {720, sfSprite_getPosition(character->sprite).y});
     sfRenderWindow_drawSprite(world->window, world->top->sprite, NULL);
     sfRenderWindow_drawSprite(world->window, world->bottom->sprite, NULL);
 }
 
-void print_sprite(world_t *world, player_t **player, audio_t *audio)
+void print_sprite(world_t *world, player_t *player, audio_t *audio)
 {
     sfEvent event;
-    sprite_t *demon = malloc(sizeof(sprite_t));
+    sprite_t *demon = initialize_demons();
     float seconds = 0;
 
-    demon = initialize_demons();
     sfSprite_setPosition(demon->sprite, demon->pos);
     while (demon->sprite != NULL && sfSprite_getPosition(demon->sprite).y > 0){
         sfRenderWindow_clear(world->window, sfBlack);
         sfRenderWindow_drawSprite(world->window,
             world->backround->sprite, NULL);
-        set_char(&demon);
+        set_char(demon);
         sfRenderWindow_drawSprite(world->window, demon->sprite, NULL);
         update_cursor(world);
-        move_and_anim_sprite(world, &demon);
-        verif_lifes(world->window, (*player)->lifes);
-        print_score(world->window, (*player)->act_kills);
+        move_and_anim_sprite(world, demon);
+        verif_lifes(world->window, player->lifes);
+        print_score(world->window, player->act_kills);
         general_behaviour(world->window, &demon->sprite);
     }
     if (demon->sprite != NULL){
-        (*player)->lifes -= 1;
+        player->lifes -= 1;
         sfSound_play(audio->lose_life);
     } else {
         sfSound_play(audio->killing);
-        (*player)->act_kills += 1;
+        player->act_kills += 1;
     }
-    destroy_sprite(&demon);
-    if ((*player)->lifes <= 0)
+    destroy_sprite(demon);
+    if (player->lifes <= 0)
         close_window(world->window);
 }
