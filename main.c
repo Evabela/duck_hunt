@@ -32,36 +32,33 @@ void update_cursor(world_t *world)
     }
 }
 
-void general_behaviour(sfRenderWindow *window, sprite_t **sprite, player_t *player, int nb_sprites)
+void general_behaviour(world_t *world, sprite_t **sprite, int nb_sprites)
 {
     sfEvent event;
 
-    if (sfRenderWindow_pollEvent(window, &event)){
-        analyse_events(window, event, sprite, player, nb_sprites);
+    if (sfRenderWindow_pollEvent(world->window, &event)){
+        analyse_events(world, event, sprite, nb_sprites);
     }
 }
 
 int play_game(int width, int height)
 {
     sfRenderWindow *window = initialize_window(width, height);
-    player_t *player = new_game_init_player();;
     world_t *world = init_world(window);
-    audio_t *audio = init_audio();
 
     srand(time(NULL));
-    player->max_kills = 0;
-    print_score(window, 0);
-    sfMusic_play(audio->music);
+    world->player->max_kills = 0;
+    print_score(world);
+    sfMusic_play(world->audio->music);
     while (sfRenderWindow_isOpen(world->window)){
         sfRenderWindow_clear(world->window, sfBlack);
         sfRenderWindow_drawSprite(world->window, world->backround->sprite, NULL);
-        print_sprite(world, player, audio);
-        general_behaviour(world->window, NULL, player, 0);
-        sfRenderWindow_display(window);
+        print_sprite(world);
+        general_behaviour(world, NULL, 0);
+        sfRenderWindow_display(world->window);
     }
-    sfMusic_stop(audio->music);
-    destroy_audio(audio);
-    finish_programm(world, player);
+    sfMusic_stop(world->audio->music);
+    finish_programm(world);
     return 0;
 }
 

@@ -23,7 +23,7 @@ sprite_t **create_tab_sprites(int nb_sprites)
     return tab;
 }
 
-static void verif_lifes(sfRenderWindow *window, int nb_life)
+static void verif_lifes(world_t *world)
 {
     sfTexture *pixels = sfTexture_createFromFile("Assets/heart.png", NULL);
     sfSprite *heart = sfSprite_create();
@@ -31,18 +31,19 @@ static void verif_lifes(sfRenderWindow *window, int nb_life)
     sfSprite_setTexture(heart, pixels, sfTrue);
     sfSprite_setPosition(heart, (sfVector2f) {0, 600 - 20 - 15 * 2});
     sfSprite_setScale(heart, (sfVector2f) {2, 2});
-    for (int i = 0; i < nb_life; i++){
+    for (int i = 0; i < world->player->lifes; i++){
         sfSprite_move(heart, (sfVector2f) {i + 40, 0});
-        sfRenderWindow_drawSprite(window, heart, NULL);
+        sfRenderWindow_drawSprite(world->window, heart, NULL);
     }
     sfSprite_destroy(heart);
     sfTexture_destroy(pixels);
 }
 
-static void verif_sprite(sprite_t *sprite, player_t *player)
+static void verif_sprite(world_t *world, sprite_t *sprite)
 {
     if (sfSprite_getPosition(sprite->sprite).y < 0){
-        player->lifes -= 1;
+        world->player->lifes -= 1;
+        sfSound_play(world->audio->lose_life);
         sfSprite_setPosition(sprite->sprite,
             (sfVector2f) {rand() % (800 - sprite->rect.width),
             600 * 2 / 3});
@@ -90,7 +91,7 @@ static void move_and_anim_sprite(world_t *world, sprite_t *character)
             (sfVector2f) {720, sfSprite_getPosition(character->sprite).y});
 }
 
-void print_sprite(world_t *world, player_t *player, audio_t *audio)
+void print_sprite(world_t *world)
 {
     sfEvent event;
     int nb_sprites = 2;
@@ -98,7 +99,7 @@ void print_sprite(world_t *world, player_t *player, audio_t *audio)
 
     for (int i = 0; i < nb_sprites; i++)
         set_char(demon_tab[i]);
-    while (player->lifes > 0){
+    while (world->player->lifes > 0){
         sfRenderWindow_clear(world->window, sfBlack);
         sfRenderWindow_drawSprite(world->window,
             world->backround->sprite, NULL);
@@ -107,28 +108,19 @@ void print_sprite(world_t *world, player_t *player, audio_t *audio)
             sfRenderWindow_drawSprite(world->window, demon_tab[i]->sprite, NULL);
             update_cursor(world);
             move_and_anim_sprite(world, demon_tab[i]);
-            verif_sprite(demon_tab[i], player);
+            verif_sprite(world, demon_tab[i]);
         }
-        general_behaviour(world->window, demon_tab, player, nb_sprites);
+        general_behaviour(world, demon_tab, nb_sprites);
         sfRenderWindow_drawSprite(world->window, world->top->sprite, NULL);
         sfRenderWindow_drawSprite(world->window, world->bottom->sprite, NULL);
-        print_score(world->window, player->act_kills);
-        verif_lifes(world->window, player->lifes);
+        print_score(world);
+        verif_lifes(world);
         sfRenderWindow_display(world->window);
-        if (player->lifes <= 0){
+        if (world->player->lifes <= 0){
             close_window(world->window);
             break;
         }
     }
-    /*
-    if (demon->sprite != NULL){
-        player->lifes -= 1;
-        sfSound_play(audio->lose_life);
-    } else {
-        sfSound_play(audio->killing);
-        player->act_kills += 1;
-    }
-        */
     for (int i = 0; i < nb_sprites; i++){
         destroy_sprite(demon_tab[i]);
     }

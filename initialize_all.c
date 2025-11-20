@@ -115,11 +115,15 @@ world_t *init_world(sfRenderWindow *window)
     sprite_t *back = backround_init("Assets/back_moutain.png");
     sprite_t *bottom = backround_init("Assets/back_waves.png");
     sprite_t *top = backround_init("Assets/back_clouds.png");
+    player_t *player = new_game_init_player();
+    audio_t *audio = init_audio();
 
     world->window = window;
     world->cursor = cursor;
     world->backround = back;
     world->top = top;
     world->bottom = bottom;
+    world->player = player;
+    world->audio = audio;
     return world;
 }

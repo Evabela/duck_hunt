@@ -35,6 +35,11 @@ typedef struct audio_s {
     sfSound *lose_life;
 } audio_t;
 
+typedef struct level_s{
+    int level;
+    sprite_t **tab;
+    int nb_ennemies;
+} level_t;
 
 typedef struct world_s {
     sfRenderWindow *window;
@@ -42,6 +47,8 @@ typedef struct world_s {
     sprite_t *backround;
     sprite_t *top;
     sprite_t *bottom;
+    player_t *player;
+    audio_t *audio;
 } world_t;
 
 int my_put_nbr(int nb);
@@ -53,14 +60,14 @@ int my_intlen(int nb);
 char *my_strcat(char *dest, char const *src);
 char *my_revstr(char *str);
 
-void analyse_events(sfRenderWindow *window, sfEvent event, sprite_t **sprite, player_t *player, int nb_sprites);
+void analyse_events(world_t *world, sfEvent event, sprite_t **sprite, int nb_sprites);
 void close_window(sfRenderWindow *window);
 
-void print_sprite(world_t *world, player_t *player, audio_t *audio);
+void print_sprite(world_t *world);
 void move_rect(sprite_t *sprite_d);
-void general_behaviour(sfRenderWindow *window, sprite_t **sprite, player_t *player, int nb_sprites);
+void general_behaviour(world_t *world, sprite_t **sprite, int nb_sprites);
 void update_cursor(world_t *world);
-void print_score(sfRenderWindow *window, int score);
+void print_score(world_t *world);
 
 sfRenderWindow *initialize_window(int width, int height);
 sprite_t *initialize_demons(void);
@@ -69,7 +76,7 @@ world_t *init_world(sfRenderWindow *window);
 audio_t *init_audio(void);
 
 void destroy_sprite(sprite_t *sprite);
-void finish_programm(world_t *world, player_t *player);
+void finish_programm(world_t *world);
 void destroy_audio(audio_t *audio);
 
 #endif /* MY_ */

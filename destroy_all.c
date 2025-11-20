@@ -34,19 +34,20 @@ void destroy_world(world_t *world)
     destroy_sprite(world->backround);
     destroy_sprite(world->top);
     destroy_sprite(world->bottom);
+    destroy_audio(world->audio);
     free(world);
 }
 
-void finish_programm(world_t *world, player_t *player)
+void finish_programm(world_t *world)
 {
     destroy_world(world);
-    my_putstr("YOU LOST, THE HUMANITY IS DOOMED BECAUSE OF YOU !!!\n");
-    if (player->act_kills > 0){
+    my_putstr("\nYOU LOST, THE HUMANITY IS DOOMED BECAUSE OF YOU !!!\n");
+    if (world->player->act_kills > 0){
         my_putstr("But, at least, you killed ");
-        my_put_nbr(player->act_kills);
-        my_putstr(" demons.\n");
+        my_put_nbr(world->player->act_kills);
+        my_putstr(" demons.\n\n");
     } else {
-        my_putstr("You didn't achieve to kill any demon...\n");
+        my_putstr("You didn't achieve to kill any demon...\n\n");
     }
-    free(player);
+    free(world->player);
 }
