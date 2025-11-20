@@ -46,7 +46,7 @@ static void verif_sprite(world_t *world, sprite_t *sprite)
         sfSound_play(world->audio->lose_life);
         sfSprite_setPosition(sprite->sprite,
             (sfVector2f) {rand() % (800 - sprite->rect.width),
-            600 * 2 / 3});
+                600 * 2 / 3});
     }
 }
 
