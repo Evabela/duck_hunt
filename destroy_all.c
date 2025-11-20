@@ -17,6 +17,14 @@ void destroy_sprite(sprite_t *sprite)
     free(sprite);
 }
 
+void destroy_tab_demons(sprite_t **tab, int nb_sprites)
+{
+    for (int i = 0; i < nb_sprites; i++){
+        destroy_sprite(tab[i]);
+    }
+    free(tab);
+}
+
 void destroy_audio(audio_t *audio)
 {
     sfMusic_destroy(audio->music);

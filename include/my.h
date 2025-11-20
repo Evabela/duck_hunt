@@ -77,6 +77,7 @@ world_t *init_world(sfRenderWindow *window);
 audio_t *init_audio(void);
 
 void destroy_sprite(sprite_t *sprite);
+void destroy_tab_demons(sprite_t **tab, int nb_sprites);
 void finish_programm(world_t *world);
 void destroy_audio(audio_t *audio);
 
