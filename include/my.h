@@ -60,7 +60,8 @@ int my_intlen(int nb);
 char *my_strcat(char *dest, char const *src);
 char *my_revstr(char *str);
 
-void analyse_events(world_t *world, sfEvent event, sprite_t **sprite, int nb_sprites);
+void analyse_events(world_t *world, sfEvent event,
+    sprite_t **sprite, int nb_sprites);
 void close_window(sfRenderWindow *window);
 
 void print_sprite(world_t *world);
