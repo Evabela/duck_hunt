@@ -97,8 +97,6 @@ void print_sprite(world_t *world)
     int nb_sprites = 2;
     sprite_t **demon_tab = create_tab_sprites(nb_sprites);
 
-    for (int i = 0; i < nb_sprites; i++)
-        set_char(demon_tab[i]);
     while (world->player->lifes > 0){
         sfRenderWindow_clear(world->window, sfBlack);
         sfRenderWindow_drawSprite(world->window,
