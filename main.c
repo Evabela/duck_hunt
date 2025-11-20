@@ -52,7 +52,8 @@ int play_game(int width, int height)
     sfMusic_play(world->audio->music);
     while (sfRenderWindow_isOpen(world->window)){
         sfRenderWindow_clear(world->window, sfBlack);
-        sfRenderWindow_drawSprite(world->window, world->backround->sprite, NULL);
+        sfRenderWindow_drawSprite(world->window,
+            world->backround->sprite, NULL);
         print_sprite(world);
         general_behaviour(world, NULL, 0);
         sfRenderWindow_display(world->window);
