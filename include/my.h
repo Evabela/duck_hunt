@@ -68,7 +68,11 @@ void print_sprite(world_t *world);
 void move_rect(sprite_t *sprite_d);
 void general_behaviour(world_t *world, sprite_t **sprite, int nb_sprites);
 void update_cursor(world_t *world);
+
 void print_score(world_t *world);
+void print_text(world_t *world, char *str,
+    unsigned int size, sfVector2f pos);
+char * int_to_str(int nb);
 
 sfRenderWindow *initialize_window(int width, int height);
 sprite_t *initialize_demons(void);

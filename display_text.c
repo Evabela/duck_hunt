@@ -24,22 +24,29 @@ char * int_to_str(int nb)
     return str_nb;
 }
 
+void print_text(world_t *world, char *str,
+    unsigned int size, sfVector2f pos)
+{
+    sfFont *font = sfFont_createFromFile("Fonts/Pixellari.ttf");
+    sfText *text = sfText_create();
+
+    sfText_setFont(text, font);
+    sfText_setString(text, str);
+    sfText_setCharacterSize(text, 50);
+    sfText_setPosition(text, pos);
+    sfRenderWindow_drawText(world->window, text, NULL);
+    sfText_destroy(text);
+    sfFont_destroy(font);
+}
+
 void print_score(world_t *world)
 {
     int score = world->player->act_kills;
-    sfFont *font = sfFont_createFromFile("Fonts/Pixellari.ttf");
-    sfText *text = sfText_create();
     char *str = malloc(sizeof(char) * (9 + my_intlen(score)));
 
     memset(str, 0, 9 + my_intlen(score));
     str = my_strcat(str, "SCORE : ");
     str = my_strcat(str, int_to_str(score));
-    sfText_setFont(text, font);
-    sfText_setString(text, str);
-    sfText_setCharacterSize(text, 50);
-    sfText_setPosition(text, (sfVector2f) {400, 600 - 50 - 25});
-    sfRenderWindow_drawText(world->window, text, NULL);
-    sfText_destroy(text);
-    sfFont_destroy(font);
+    print_text(world, str, 50, (sfVector2f) {400, 600 - 50 - 25});
     free(str);
 }
