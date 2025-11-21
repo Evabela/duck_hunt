@@ -35,7 +35,7 @@ typedef struct audio_s {
     sfSound *lose_life;
 } audio_t;
 
-typedef struct level_s{
+typedef struct level_s {
     int level;
     sprite_t **tab;
     int nb_ennemies;
@@ -71,8 +71,8 @@ void update_cursor(world_t *world);
 
 void print_score(world_t *world);
 void print_text(world_t *world, char *str,
-    unsigned int size, sfVector2f pos);
-char * int_to_str(int nb);
+    unsigned int size, sfVector2f *pos);
+char *int_to_str(int nb);
 
 sfRenderWindow *initialize_window(int width, int height);
 sprite_t *initialize_demons(void);
