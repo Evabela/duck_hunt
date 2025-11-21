@@ -32,7 +32,7 @@ void print_text(world_t *world, char *str,
 
     sfText_setFont(text, font);
     sfText_setString(text, str);
-    sfText_setCharacterSize(text, 50);
+    sfText_setCharacterSize(text, size);
     sfText_setPosition(text, *pos);
     sfRenderWindow_drawText(world->window, text, NULL);
     sfText_destroy(text);
