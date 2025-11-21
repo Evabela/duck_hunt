@@ -112,7 +112,7 @@ void print_sprite(world_t *world)
     int nb_sprites = 2;
     sprite_t **demon_tab = create_tab_sprites(nb_sprites);
 
-    while (world->player->lifes > 0){
+    while (world->player->lifes > 0 && sfRenderWindow_isOpen(world->window)){
         sfRenderWindow_clear(world->window, sfBlack);
         sfRenderWindow_drawSprite(world->window,
             world->backround->sprite, NULL);
@@ -122,7 +122,6 @@ void print_sprite(world_t *world)
         sfRenderWindow_display(world->window);
         if (world->player->lifes <= 0){
             close_window(world->window);
-            break;
         }
     }
     destroy_tab_demons(demon_tab, nb_sprites);
