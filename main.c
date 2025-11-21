@@ -55,6 +55,8 @@ int play_game(int width, int height)
         sfRenderWindow_drawSprite(world->window,
             world->backround->sprite, NULL);
         print_sprite(world);
+        if (world->player->act_kills > world->player->max_kills)
+            world->player->max_kills = world->player->act_kills;
         menu_replay(world);
         sfRenderWindow_display(world->window);
     }
