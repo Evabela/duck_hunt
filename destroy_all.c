@@ -49,7 +49,7 @@ void destroy_world(world_t *world)
 void finish_programm(world_t *world)
 {
     destroy_world(world);
-    my_putstr("\nYOU LOST, THE HUMANITY IS DOOMED BECAUSE OF YOU !!!\n");
+    my_putstr("\nYOU LOST, HUMANITY IS DOOMED BECAUSE OF YOU !!!\n");
     if (world->player->act_kills > 0){
         my_putstr("But, at least, you killed ");
         my_put_nbr(world->player->act_kills);
