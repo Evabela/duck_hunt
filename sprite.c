@@ -121,7 +121,7 @@ void print_sprite(world_t *world)
         print_foreground(world);
         sfRenderWindow_display(world->window);
         if (world->player->lifes <= 0){
-            close_window(world->window);
+            break;
         }
     }
     destroy_tab_demons(demon_tab, nb_sprites);

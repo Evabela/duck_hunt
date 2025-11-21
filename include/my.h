@@ -78,7 +78,9 @@ sfRenderWindow *initialize_window(int width, int height);
 sprite_t *initialize_demons(void);
 player_t *new_game_init_player(void);
 world_t *init_world(sfRenderWindow *window);
-audio_t *init_audio(void);
+sprite_t *backround_init(char *name);
+
+void menu_replay(world_t *world);
 
 void destroy_sprite(sprite_t *sprite);
 void destroy_tab_demons(sprite_t **tab, int nb_sprites);

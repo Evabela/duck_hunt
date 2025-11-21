@@ -64,7 +64,7 @@ sfRenderWindow *initialize_window(int width, int height)
     return window;
 }
 
-static sprite_t *backround_init(char *name)
+sprite_t *backround_init(char *name)
 {
     sprite_t *back = malloc(sizeof(sprite_t));
 
@@ -95,7 +95,7 @@ static sfMusic *init_music(char *filename, float volume)
     return music;
 }
 
-audio_t *init_audio(void)
+static audio_t *init_audio(void)
 {
     audio_t *audio = malloc(sizeof(audio_t));
     sfSound *lifes = create_sound("Audio/lose_heart.mp3", 100, &audio->buff_l);
