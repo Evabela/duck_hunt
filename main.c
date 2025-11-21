@@ -45,18 +45,19 @@ int play_game(int width, int height)
 {
     sfRenderWindow *window = initialize_window(width, height);
     world_t *world = init_world(window);
+    int lvl = 0;
 
     srand(time(NULL));
     world->player->max_kills = 0;
     print_score(world);
     sfMusic_play(world->audio->music);
     while (sfRenderWindow_isOpen(world->window)){
-        sfRenderWindow_clear(world->window, sfBlack);
-        sfRenderWindow_drawSprite(world->window,
-            world->backround->sprite, NULL);
         print_sprite(world);
-        menu_replay(world);
-        sfRenderWindow_display(world->window);
+        if (world->player->act_kills > world->player->max_kills)
+            world->player->max_kills = world->player->act_kills;
+        lvl = menu_replay(world);
+        destroy_level(world->level);
+        world->level = init_level()
     }
     sfMusic_stop(world->audio->music);
     finish_programm(world);

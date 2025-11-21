@@ -9,23 +9,6 @@
 #include <stdlib.h>
 #include <time.h>
 
-sprite_t *initialize_demons(void)
-{
-    sprite_t *demon = malloc(sizeof(sprite_t));
-    sfClock *clock = sfClock_create();
-
-    demon->rect = (sfIntRect) {0, 0, 80, 80};
-    demon->texture = sfTexture_createFromFile("Assets/demons_spritesheet.png",
-        NULL);
-    demon->sprite = sfSprite_create();
-    demon->pos_max = 1040;
-    demon->pos.x = rand() %
-        (800 - demon->rect.width);
-    demon->pos.y = 600 * 2 / 3;
-    demon->clock = clock;
-    return demon;
-}
-
 static sprite_t *initialize_cursor(void)
 {
     sprite_t *cursor = malloc(sizeof(sprite_t));
@@ -117,6 +100,7 @@ world_t *init_world(sfRenderWindow *window)
     sprite_t *top = backround_init("Assets/back_clouds.png");
     player_t *player = new_game_init_player();
     audio_t *audio = init_audio();
+    level_t *level = init_level(1);
 
     world->window = window;
     world->cursor = cursor;
@@ -125,5 +109,6 @@ world_t *init_world(sfRenderWindow *window)
     world->bottom = bottom;
     world->player = player;
     world->audio = audio;
+    world->level = level;
     return world;
 }

@@ -49,6 +49,7 @@ typedef struct world_s {
     sprite_t *bottom;
     player_t *player;
     audio_t *audio;
+    level_t *level;
 } world_t;
 
 int my_put_nbr(int nb);
@@ -75,15 +76,16 @@ void print_text(world_t *world, char *str,
 char *int_to_str(int nb);
 
 sfRenderWindow *initialize_window(int width, int height);
-sprite_t *initialize_demons(void);
 player_t *new_game_init_player(void);
 world_t *init_world(sfRenderWindow *window);
 sprite_t *backround_init(char *name);
 
 void menu_replay(world_t *world);
+sprite_t *initialize_demons(void);
+sprite_t **create_tab_sprites(int nb_sprites);
+level_t *init_level(int lvl);
 
-void destroy_sprite(sprite_t *sprite);
-void destroy_tab_demons(sprite_t **tab, int nb_sprites);
+void destroy_level(level_t *level);
 void finish_programm(world_t *world);
 void destroy_audio(audio_t *audio);
 

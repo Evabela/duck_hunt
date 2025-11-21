@@ -17,12 +17,18 @@ void destroy_sprite(sprite_t *sprite)
     free(sprite);
 }
 
-void destroy_tab_demons(sprite_t **tab, int nb_sprites)
+static void destroy_tab_demons(sprite_t **tab, int nb_sprites)
 {
     for (int i = 0; i < nb_sprites; i++){
         destroy_sprite(tab[i]);
     }
     free(tab);
+}
+
+void destroy_level(level_t *level)
+{
+    destroy_tab_demons(level->tab, level->nb_ennemies);
+    free(level);
 }
 
 void destroy_audio(audio_t *audio)
@@ -43,6 +49,7 @@ void destroy_world(world_t *world)
     destroy_sprite(world->top);
     destroy_sprite(world->bottom);
     destroy_audio(world->audio);
+    destroy_level(world->level);
     free(world);
 }
 

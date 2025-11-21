@@ -10,18 +10,6 @@
 #include <time.h>
 #include <SFML/Audio.h>
 
-
-sprite_t **create_tab_sprites(int nb_sprites)
-{
-    sprite_t **tab = malloc(sizeof(sprite_t *) * nb_sprites);
-
-    for (int i = 0; i < nb_sprites; i++){
-        tab[i] = initialize_demons();
-        sfSprite_setPosition(tab[i]->sprite, tab[i]->pos);
-    }
-    return tab;
-}
-
 static void verif_lifes(world_t *world)
 {
     sfTexture *pixels = sfTexture_createFromFile("Assets/heart.png", NULL);
@@ -124,5 +112,4 @@ void print_sprite(world_t *world)
             break;
         }
     }
-    destroy_tab_demons(demon_tab, nb_sprites);
 }
